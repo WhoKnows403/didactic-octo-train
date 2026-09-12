@@ -1113,117 +1113,75 @@
                 position: fixed;
                 bottom: 0;
                 left: 0;
+                right: 0;
                 width: 100%;
-
-                /* هم‌رنگ با بک‌گراند پنل محتوا */
-                background: #1a1a1c;
-
-                /* یک هاله نوری در بالای دکمه‌ها تا حس جدا شدن از متن اسکرول‌شونده را بدهد */
-                box-shadow: 0 -10px 30px rgba(26, 26, 28, 0.95);
-
-                padding: 15px 20px 25px 20px; /* پدینگ برای دکمه‌ها */
-                z-index: 10; /* بالاترین لایه تا همیشه در دسترس باشد */
-
+                background: linear-gradient(to top, var(--story-bg) 60%, transparent);
+                padding: 30px 24px 24px;
+                z-index: 30;
                 display: flex;
-                justify-content: center; /* اگر ساختار داخلی دکمه‌هایت فلکس است این کمک می‌کند */
+                justify-content: center;
+                pointer-events: none; /* Let clicks pass through background */
             }
-
 
             .nav-pill {
                 display: flex;
                 align-items: center;
-
+                justify-content: space-between;
+                width: min(100%, 600px);
                 padding: 0;
-
-                background: rgba(17, 19, 17, 0.52);
-
-                border: 1px solid rgba(244, 241, 234, 0.14);
-
-                border-radius: 10px;
-
-                box-shadow:
-                    0 8px 28px rgba(0, 0, 0, 0.22);
-
-                backdrop-filter: blur(12px);
-                -webkit-backdrop-filter: blur(12px);
-
-                pointer-events: auto;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+                pointer-events: auto; /* Buttons themselves should be clickable */
             }
 
             .nav-btn {
-                min-height: 42px;
-
+                min-height: 44px;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-
-                padding: 10px 18px;
-
+                padding: 8px 16px;
                 background: transparent;
-
                 border: 0;
-
-                color: var(--story-text-soft);
-
+                color: var(--story-text-secondary);
                 font-family: 'Vazirmatn', sans-serif;
                 font-size: 13px;
-                font-weight: 500;
-
+                font-weight: 300;
+                letter-spacing: 0.1em;
                 cursor: pointer;
-
-                transition:
-                color 0.25s ease,
-                background-color 0.25s ease;
+                transition: color 0.3s ease, transform 0.2s ease;
                 border-radius: 8px;
-
             }
 
             .nav-btn svg {
-                width: 16px;
-                height: 16px;
+                width: 18px;
+                height: 18px;
                 fill: currentColor;
+                opacity: 0.7;
+                transition: opacity 0.3s ease;
             }
-            .nav-btn:active {
-                background: rgba(244, 241, 234, 0.07);
+
+            .nav-btn:hover, .nav-btn:active {
+                color: var(--accent-gold);
+            }
+            .nav-btn:hover svg, .nav-btn:active svg {
+                opacity: 1;
             }
 
             .prev-btn {
                 color: var(--story-text-faint);
             }
 
-            .prev-btn:active {
-                background: rgba(255, 255, 255, 0.03);
-                color: var(--text-ivory);
-            }
-
             .next-btn {
-                gap: 8px;
-
-                color: var(--story-white);
-
-                background: rgba(166, 179, 159, 0.14);
-
-                border-right:
-                    1px solid rgba(166, 179, 159, 0.24);
-
-                font-weight: 600;
-            }
-
-            .next-btn:active {
-                transform: none;
-
-                color: var(--story-white);
-
-                background: rgba(166, 179, 159, 0.22);
+                gap: 10px;
+                color: var(--story-text-primary);
+                font-weight: 500;
             }
 
             .nav-divider {
-                width: 1px;
-                height: 20px;
-
-                margin: 0;
-
-                background: var(--story-line-soft);
+                display: none;
             }
 
             /* ---- Typography Upgrades ---- */
@@ -4406,6 +4364,13 @@
                 const normalizedText = rawText.replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/^\uFEFF/, '').trim();
                 if (!normalizedText) return [];
 
+                // Find the first ## heading. If there's garbage or raw HTML before it, ignore it.
+                const firstHeadingMatch = normalizedText.match(/(?:^|\n)\s*##\s+/);
+                if (firstHeadingMatch) {
+                    const firstIndex = normalizedText.indexOf(firstHeadingMatch[0]);
+                    normalizedText = normalizedText.substring(firstIndex);
+                }
+
                 const sections = normalizedText.split(/(?:^|\n)\s*##\s+/).map(s => s.trim()).filter(Boolean);
 
                 const slides = sections.map((section, index) => {
@@ -4446,6 +4411,7 @@
             }
 
             async function handleComparisonFlow(requestId) {
+                let resultText = "";
 
                 const loadingOverlay = document.getElementById('loading-overlay');
                 if (loadingOverlay) {
@@ -4486,7 +4452,6 @@
 
                     if (!response.ok) throw new Error(`Status: ${response.status}`);
 
-                    let resultText = "";
                     const contentType = response.headers.get("content-type") || "";
                     if (contentType.includes("application/json")) {
                         const data = await response.json();
@@ -4497,16 +4462,23 @@
                         catch { resultText = rawText; }
                     }
 
-                    if (!resultText || resultText.trim() === "") {
-                        showErrorState("فضای خالی", "تحلیلی انجام شده است، اما دیتایی برای نمایش وجود ندارد.");
-                        return;
-                    }
-
-                    renderComparisonResultUI(resultText);
-
                 } catch (error) {
                     if (loadingOverlay) loadingOverlay.style.display = 'none';
+                    console.error("[Comparison] Network or parsing error:", error);
                     showErrorState("خطای ارتباطی", "سیگنال بین مینی‌اپ و سرور قطع شد یا اینترنت شما دچار نوسان است.");
+                    return;
+                }
+
+                if (!resultText || (typeof resultText === 'string' && resultText.trim() === "")) {
+                    showErrorState("فضای خالی", "تحلیلی انجام شده است، اما دیتایی برای نمایش وجود ندارد.");
+                    return;
+                }
+
+                try {
+                    renderComparisonResultUI(resultText);
+                } catch(err) {
+                    console.error("[Comparison] Render error:", err);
+                    showErrorState("خطای رندر", "هنگام پردازش و نمایش تحلیل مشکلی به وجود آمد.");
                 }
             }
 
@@ -4533,7 +4505,15 @@
                 slidesWrapper.style.paddingBottom = '120px';
                 slidesWrapper.style.gap = '30px';
 
-                let rawContent = resultText || "";
+                let rawContent = typeof resultText === 'string' ? resultText : (resultText ? JSON.stringify(resultText) : "");
+                
+                // Ignore text before first ## if it exists to prevent empty title/duplicate bugs
+                const firstHeadingMatch = rawContent.match(/(?:^|\n)\s*##\s+/);
+                if (firstHeadingMatch) {
+                    const firstIndex = rawContent.indexOf(firstHeadingMatch[0]);
+                    rawContent = rawContent.substring(firstIndex);
+                }
+
                 let sections = rawContent.split(/(?=##\s)/);
 
                 parsedSlides = [];
@@ -4573,133 +4553,138 @@
                     slideDiv.className = 'comparison-section';
                     slideDiv.id = `comparison-section-${index}`;
 
-                    // اگر اسلاید عادی باشد
-                    if (!slide.isClimax) {
-                        const cleanTitle = slide.title.replace(/^\d+\.\s*/, '').replace(/<\/?[^>]+(>|$)/g, "").replace(/\*/g, '');
+                    try {
+                        // اگر اسلاید عادی باشد
+                        if (!slide.isClimax) {
+                            const cleanTitle = slide.title.replace(/^\d+\.\s*/, '').replace(/<\/?[^>]+(>|$)/g, "").replace(/\*/g, '');
 
-                        let safeContent = (slide.content || "");
-                        let processedText = safeContent.replace(/\*\*(.*?)\*\*/g, '<span class="text-highlight comparison-highlight">$1</span>');
+                            let safeContent = (slide.content || "");
+                            let processedText = safeContent.replace(/\*\*(.*?)\*\*/g, '<span class="text-highlight comparison-highlight">$1</span>');
 
-                        let normalizedText = processedText
-                            .replace(/(?:^|\n)(>[^\n]*)/g, '\n\n$1\n\n')
-                            .replace(/\n\n\n+/g, '\n\n');
+                            let normalizedText = processedText
+                                .replace(/(?:^|\n)(>[^\n]*)/g, '\n\n$1\n\n')
+                                .replace(/\n\n\n+/g, '\n\n');
 
-                        let paragraphs = normalizedText.split(/\n\n+/);
-                        let formattedContent = paragraphs.map(para => {
-                            para = para.trim();
-                            if (!para) return '';
+                            let paragraphs = normalizedText.split(/\n\n+/);
+                            let formattedContent = paragraphs.map(para => {
+                                para = para.trim();
+                                if (!para) return '';
 
-                            if (para.startsWith('>')) {
-                                let cleanQuote = para.replace(/^>\s*/mg, '').trim();
-                                return `<div class="soul-quote comparison-quote">${cleanQuote.replace(/\n/g, '<br>')}</div>`;
-                            }
+                                if (para.startsWith('>')) {
+                                    let cleanQuote = para.replace(/^>\s*/mg, '').trim();
+                                    return `<div class="soul-quote comparison-quote">${cleanQuote.replace(/\n/g, '<br>')}</div>`;
+                                }
 
-                            if (para.includes('\n- ') || para.startsWith('- ') || para.includes('\n* ') || para.startsWith('* ')) {
-                                let lines = para.split('\n');
-                                let listHtml = '<ul class="soul-list">';
-                                let textBeforeList = '';
+                                if (para.includes('\n- ') || para.startsWith('- ') || para.includes('\n* ') || para.startsWith('* ')) {
+                                    let lines = para.split('\n');
+                                    let listHtml = '<ul class="soul-list">';
+                                    let textBeforeList = '';
 
-                                lines.forEach(line => {
-                                    line = line.trim();
-                                    if (line.startsWith('- ') || line.startsWith('* ')) {
-                                        listHtml += `<li><span style="position:absolute; right:-15px; color:var(--comparison-accent);">•</span>${line.substring(2)}</li>`;
-                                    } else if (line) {
-                                        textBeforeList += `<p>${line.replace(/\n/g, '<br>')}</p>`;
-                                    }
-                                });
-                                listHtml += '</ul>';
-                                return textBeforeList + listHtml;
-                            }
+                                    lines.forEach(line => {
+                                        line = line.trim();
+                                        if (line.startsWith('- ') || line.startsWith('* ')) {
+                                            listHtml += `<li><span style="position:absolute; right:-15px; color:var(--comparison-accent);">•</span>${line.substring(2)}</li>`;
+                                        } else if (line) {
+                                            textBeforeList += `<p>${line.replace(/\n/g, '<br>')}</p>`;
+                                        }
+                                    });
+                                    listHtml += '</ul>';
+                                    return textBeforeList + listHtml;
+                                }
 
-                            return `<p>${para.replace(/\n/g, '<br>')}</p>`;
-                        }).join('');
+                                return `<p>${para.replace(/\n/g, '<br>')}</p>`;
+                            }).join('');
 
-                        const meta = getComparisonSlideMeta(cleanTitle);
-                        const chapterBlock = meta.chapter ? `
-                            <div class="story-chapter comparison-chapter" style="color: var(--accent-warm); font-weight: 500; letter-spacing: 2px; font-size: 11px; margin-bottom: 8px; text-transform: uppercase;">
-                                ${meta.chapter}
-                            </div>
-                        ` : "";
-
-                        const whisperBlock = meta.whisper ? `
-                            <div class="story-whisper-container" style="margin: 18px 0 24px 0;">
-                                <div class="story-divider" style="display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0.45;">
-                                    <span style="height: 1px; width: 36px; background: linear-gradient(90deg, transparent, var(--accent-warm));"></span>
-                                    <span style="color: var(--accent-warm); font-size: 11px;">✦</span>
-                                    <span style="height: 1px; width: 36px; background: linear-gradient(-90deg, transparent, var(--accent-warm));"></span>
+                            const meta = getComparisonSlideMeta(cleanTitle);
+                            const chapterBlock = meta.chapter ? `
+                                <div class="story-chapter comparison-chapter" style="color: var(--accent-warm); font-weight: 500; letter-spacing: 2px; font-size: 11px; margin-bottom: 8px; text-transform: uppercase;">
+                                    ${meta.chapter}
                                 </div>
-                                <div class="story-whisper" style="font-style: italic; font-size: 14px; color: var(--story-text-soft); margin-top: 10px; font-weight: 300; line-height: 1.9;">
-                                    ${meta.whisper}
-                                </div>
-                            </div>
-                        ` : "";
+                            ` : "";
 
-                        slideDiv.innerHTML = `
-                            <div class="glass-card comparison-card" style="padding: 28px 24px;">
-                                <div class="card-ambient-glow comparison-glow"></div>
-                                <div class="glass-card-content">
-                                    <div class="relationship-signature">
-                                        <span>روایتِ دو نگاه در یک قاب</span>
+                            const whisperBlock = meta.whisper ? `
+                                <div class="story-whisper-container" style="margin: 18px 0 24px 0;">
+                                    <div class="story-divider" style="display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0.45;">
+                                        <span style="height: 1px; width: 36px; background: linear-gradient(90deg, transparent, var(--accent-warm));"></span>
+                                        <span style="color: var(--accent-warm); font-size: 11px;">✦</span>
+                                        <span style="height: 1px; width: 36px; background: linear-gradient(-90deg, transparent, var(--accent-warm));"></span>
+                                    </div>
+                                    <div class="story-whisper" style="font-style: italic; font-size: 14px; color: var(--story-text-soft); margin-top: 10px; font-weight: 300; line-height: 1.9;">
+                                        ${meta.whisper}
+                                    </div>
+                                </div>
+                            ` : "";
+
+                            slideDiv.innerHTML = `
+                                <div class="glass-card comparison-card" style="padding: 28px 24px;">
+                                    <div class="card-ambient-glow comparison-glow"></div>
+                                    <div class="glass-card-content">
+                                        <div class="relationship-signature">
+                                            <span>روایتِ دو نگاه در یک قاب</span>
+                                        </div>
+
+                                        ${chapterBlock}
+
+                                        <h2 class="typewriter-target" data-text="${cleanTitle}"
+                                            style="text-align:center; margin:0 0 15px 0; font-size:24px; font-weight:700; background: linear-gradient(135deg, #FFFFFF 40%, var(--accent-warm) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height:1.5; position:relative; z-index:2; text-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+                                            ${cleanTitle}
+                                        </h2>
+
+                                        <div class="story-title-rule" style="background: rgba(210, 194, 172, 0.25);" aria-hidden="true"></div>
+
+                                        ${whisperBlock}
+
+                                        <div class="story-content-wrapper paragraph-target" style="line-height: 1.9; font-size: 15px; color: var(--story-text); font-weight: 300;">
+                                            ${formattedContent}
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }
+                        else {
+                            slideDiv.innerHTML = `
+                            <div class="glass-card" style="background: transparent; border: none; box-shadow: none; padding: 40px 20px; text-align: center;">
+                                <div class="glass-card-content" style="align-items: center;">
+                                    <div class="story-chapter" style="color: var(--accent-warm); opacity: 0.8; letter-spacing: 3px; font-size: 11px; margin-bottom: 20px; text-transform: uppercase;">
+                                        CHAPTER • عمیق‌ترین فصل
                                     </div>
 
-                                    ${chapterBlock}
-
-                                    <h2 class="typewriter-target" data-text="${cleanTitle}"
-                                        style="text-align:center; margin:0 0 15px 0; font-size:24px; font-weight:700; background: linear-gradient(135deg, #FFFFFF 40%, var(--accent-warm) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height:1.5; position:relative; z-index:2; text-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+                                    <h2 style="font-size: 32px; font-weight: 600; color: var(--story-white); margin-bottom: 25px; line-height: 1.4; text-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+                                        جهان درون شما
                                     </h2>
 
-                                    <div class="story-title-rule" style="background: rgba(210, 194, 172, 0.25);" aria-hidden="true"></div>
+                                    <div style="width: 30px; height: 1px; background: var(--accent-warm); margin: 0 auto 35px; opacity: 0.4;"></div>
 
-                                    ${whisperBlock}
+                                    <p style="font-size: 16px; color: var(--story-text-soft); line-height: 2.1; margin-bottom: 60px; max-width: 340px; margin-left: auto; margin-right: auto; font-weight: 300; text-align: center; letter-spacing: 0.2px;">
+                                        ما تا اینجا فقط سطح را دیدیم؛<br>
+                                        اکنون نوبت به ورود به دنیای درونی‌ترِ این رابطه است.<br>
+                                        جایی که الگوهای پنهان معنا پیدا می‌کنند.
+                                    </p>
 
-                                    <div class="story-content-wrapper paragraph-target" style="line-height: 1.9; font-size: 15px; color: var(--story-text); font-weight: 300;">
-                                        ${formattedContent}
+                                    <div class="climax-cta-container" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+                                        <button id="btn-submit-order" onclick="handleCreateTelegramOrder()"
+                                            style="background: #F4F1EA; color: #171817; border: none; padding: 18px 45px; border-radius: 14px; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; transition: all 0.4s cubic-bezier(0.2, 1, 0.3, 1); box-shadow: 0 12px 35px rgba(0,0,0,0.4); width: 100%; max-width: 320px;">
+                                            <span>ورود به جهان درون شما</span>
+                                            <span style="font-size: 20px;">←</span>
+                                        </button>
+                                        <div style="display: flex; flex-direction: column; gap: 4px; align-items: center;">
+                                            <span style="font-size: 13px; color: var(--accent-warm); opacity: 0.8; font-weight: 400; letter-spacing: 0.5px;">
+                                                تحلیل عمیق‌تر الگوهای پنهان این رابطه
+                                            </span>
+                                            <span style="font-size: 11px; color: var(--story-text-faint); font-weight: 300; letter-spacing: 1px;">
+                                                PREMIUM EXPERIENCE
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         `;
+                        }
+
+                        slidesWrapper.appendChild(slideDiv);
+                    } catch (slideError) {
+                        console.error("[Comparison] Error rendering a specific slide:", slideError, slide);
                     }
-                    else {
-                        slideDiv.innerHTML = `
-                        <div class="glass-card" style="background: transparent; border: none; box-shadow: none; padding: 40px 20px; text-align: center;">
-                            <div class="glass-card-content" style="align-items: center;">
-                                <div class="story-chapter" style="color: var(--accent-warm); opacity: 0.8; letter-spacing: 3px; font-size: 11px; margin-bottom: 20px; text-transform: uppercase;">
-                                    CHAPTER • عمیق‌ترین فصل
-                                </div>
-
-                                <h2 style="font-size: 32px; font-weight: 600; color: var(--story-white); margin-bottom: 25px; line-height: 1.4; text-shadow: 0 4px 15px rgba(0,0,0,0.5);">
-                                    جهان درون شما
-                                </h2>
-
-                                <div style="width: 30px; height: 1px; background: var(--accent-warm); margin: 0 auto 35px; opacity: 0.4;"></div>
-
-                                <p style="font-size: 16px; color: var(--story-text-soft); line-height: 2.1; margin-bottom: 60px; max-width: 340px; margin-left: auto; margin-right: auto; font-weight: 300; text-align: center; letter-spacing: 0.2px;">
-                                    ما تا اینجا فقط سطح را دیدیم؛<br>
-                                    اکنون نوبت به ورود به دنیای درونی‌ترِ این رابطه است.<br>
-                                    جایی که الگوهای پنهان معنا پیدا می‌کنند.
-                                </p>
-
-                                <div class="climax-cta-container" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px;">
-                                    <button id="btn-submit-order" onclick="handleCreateTelegramOrder()"
-                                        style="background: #F4F1EA; color: #171817; border: none; padding: 18px 45px; border-radius: 14px; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; transition: all 0.4s cubic-bezier(0.2, 1, 0.3, 1); box-shadow: 0 12px 35px rgba(0,0,0,0.4); width: 100%; max-width: 320px;">
-                                        <span>ورود به جهان درون شما</span>
-                                        <span style="font-size: 20px;">←</span>
-                                    </button>
-                                    <div style="display: flex; flex-direction: column; gap: 4px; align-items: center;">
-                                        <span style="font-size: 13px; color: var(--accent-warm); opacity: 0.8; font-weight: 400; letter-spacing: 0.5px;">
-                                            تحلیل عمیق‌تر الگوهای پنهان این رابطه
-                                        </span>
-                                        <span style="font-size: 11px; color: var(--story-text-faint); font-weight: 300; letter-spacing: 1px;">
-                                            PREMIUM EXPERIENCE
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                    }
-
-                    slidesWrapper.appendChild(slideDiv);
                 });
 
                 document.documentElement.style.setProperty('--comparison-accent', '#D4AF37');
@@ -4790,47 +4775,15 @@
             }
 
             function showErrorState(title, message) {
-                document.getElementById('app').style.display = 'none';
-                document.getElementById('intro-screen').style.display = 'none';
-
-                const container = document.getElementById('result-container');
-                const slidesWrapper = document.getElementById('slides-wrapper');
-                const progressWrapper = document.getElementById('story-progress');
-                const navWrapper = document.querySelector('.smart-nav-wrapper');
-
-                slidesWrapper.innerHTML = '';
-                if (progressWrapper) progressWrapper.innerHTML = '';
-                if (navWrapper) navWrapper.style.display = 'none';
-
-                const slideDiv = document.createElement('div');
-                slideDiv.className = 'slide active';
-                slideDiv.style.cssText = 'display: flex; align-items: center; justify-content: center; height: 100vh;';
-
-                slideDiv.innerHTML = `
-                    <div class="glass-card" style="border: 1px solid rgba(251, 146, 60, 0.25); text-align:center; margin: auto; width: 90%; max-width: 420px; box-shadow: 0 15px 35px -10px rgba(251, 146, 60, 0.15); backdrop-filter: blur(16px); border-radius: 24px; padding: 30px 20px;">
-                        <div class="card-ambient-glow" style="background: radial-gradient(circle at 50% 0%, rgba(251, 146, 60, 0.15) 0%, transparent 60%);"></div>
-                        <div class="glass-card-content">
-                            <div class="story-chapter" style="color: #FDBA74; letter-spacing: 3px; font-size: 11px; text-transform: uppercase; margin-bottom: 12px; opacity: 0.9;">
-                                ${title}
-                            </div>
-                            <h2 style="margin:0 0 15px 0; font-size:24px; font-weight:700; background: linear-gradient(135deg, #FFFFFF 30%, #FDBA74 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height:1.4; position:relative; z-index:2;">
-                                متوقف شده در مسیر ادراک
-                            </h2>
-                            <div style="width:40px; height:3px; background:linear-gradient(to right, transparent, #FB923C, transparent); margin:0 auto 20px; border-radius:2px; opacity:0.8;"></div>
-                            <p style="color: rgba(255, 255, 255, 0.85); line-height: 1.8; font-size: 15px; font-weight: 300; direction: rtl;">
-                                ${message}
-                            </p>
-                        </div>
-                    </div>
-                `;
-
-                slidesWrapper.appendChild(slideDiv);
-                container.style.display = 'flex';
-
-                if (tg && tg.MainButton) {
-                    tg.MainButton.setText("بازگشت");
-                    tg.MainButton.show();
-                    tg.MainButton.onClick(() => tg.close());
+                const networkError = document.getElementById('network-error');
+                if (networkError) {
+                    const h3 = networkError.querySelector('h3');
+                    const p = networkError.querySelector('p');
+                    if (h3) h3.innerText = title;
+                    if (p) p.innerText = message;
+                    networkError.style.display = 'flex';
+                } else if (window.tg) {
+                    tg.showAlert(title + "\n\n" + message);
                 }
             }
 
