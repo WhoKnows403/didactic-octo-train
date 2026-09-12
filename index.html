@@ -14,16 +14,25 @@
                ========================================================= */
 
             /* Base Palette */
-            --story-bg: #0c0d0c;
-            --story-white: #F9F7F1;
+            --story-bg: #11100e;
+            --story-white: #EFEBE0;
 
             /* Text Hierarchy */
-            --story-text-primary: rgba(249, 247, 241, 0.92);
-            --story-text-secondary: rgba(249, 247, 241, 0.65);
-            --story-text-faint: rgba(249, 247, 241, 0.35);
+            --story-text-primary: rgba(239, 235, 224, 0.92);
+            --story-text-secondary: rgba(239, 235, 224, 0.65);
+            --story-text-faint: rgba(239, 235, 224, 0.35);
 
             /* Accents */
             --accent-gold: #C4B48F;
+            --accent-sage: #9DB39B;
+            --accent-warm: #D2C2AC;
+            --accent-glow: rgba(196, 180, 143, 0.35);
+
+            /* Inner World Premium Palette */
+            --premium-paper: rgba(239, 235, 224, 0.95);
+            --premium-soft: rgba(239, 235, 224, 0.75);
+            --premium-muted: rgba(239, 235, 224, 0.45);
+            --iw-sage: #9DB39B;
             --accent-gold-soft: rgba(196, 180, 143, 0.25);
             --accent-gold-faint: rgba(196, 180, 143, 0.08);
 
@@ -292,76 +301,49 @@
             }
 
 
-            #story-progress {
-
-                display:flex;
-
-                align-items:center;
-
-                justify-content:center;
-
-
-                width:60%;
-
-
-                margin:
-                18px auto 28px;
-
-
-                gap:8px;
-
-
-                opacity:.75;
+            .analysis-header {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                margin: 0 0 32px 0;
+                padding-top: 16px;
+                position: relative;
+                z-index: 20;
             }
 
-            .neural-node {
-
-                width:8px;
-
-                height:8px;
-
-                border-radius:50%;
-
-
-                background:
-                    rgba(157,179,155,0.45);
-
-
-                border:
-                    1px solid rgba(255,255,255,0.18);
-
-
-                box-shadow:
-                    0 0 12px rgba(157,179,155,0.15);
-
-
-                transition:
-                    all .6s cubic-bezier(.4,0,.2,1);
+            .analysis-phase-label {
+                font-size: 11px;
+                font-weight: 500;
+                letter-spacing: 2px;
+                color: var(--accent-sage, rgba(157,179,155, 0.8));
+                text-transform: uppercase;
+                margin-bottom: 6px;
+                font-family: monospace;
             }
 
-            .neural-node.active {
-                background: #D1D5DB;
-                transform: scale(1.1);
-                box-shadow: 0 0 0 3px rgba(209, 213, 219, 0.1);
+            .analysis-phase-title {
+                font-size: 16px;
+                font-weight: 300;
+                color: rgba(255, 255, 255, 0.9);
+                letter-spacing: 0.5px;
+                margin-bottom: 16px;
             }
 
-            .neural-link {
-
-                flex-grow:1;
-
-                height:1px;
-
-
-                background:
-                    rgba(255,255,255,0.08);
-
-
-                transition:
-                    all .6s ease;
+            .analysis-progress-track {
+                width: 120px;
+                height: 2px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 2px;
+                overflow: hidden;
             }
 
-            .neural-link.active {
-                background: #5D6367;
+            .analysis-progress-fill {
+                height: 100%;
+                background: var(--accent-sage, rgba(157,179,155, 0.8));
+                width: 0%;
+                transition: width 0.6s cubic-bezier(0.25, 1, 0.35, 1);
             }
 
            /* 🎵 Ambient Music Toggle */
@@ -836,6 +818,14 @@
                 display:flex;
 
                 justify-content:center;
+            }
+
+            .comparison-section {
+                position: relative;
+                width: 100%;
+                opacity: 1;
+                transform: none;
+                pointer-events: auto;
             }
 
             .slide {
@@ -1808,15 +1798,15 @@
             #premium-inner-world {
             position: fixed;
             inset: 0;
-            z-index: 9999; /* بالاترین سطح ممکن برای جلوگیری از تداخل */
-            display: none; /* مخفی‌سازی مطلق در حالت پایه */
+            z-index: 9999;
+            display: none;
             flex-direction: column;
             width: 100%;
             height: 100dvh;
             overflow: hidden;
             box-sizing: border-box;
-            background: #0f100e; /* تاریکی مطلق و عمیق‌تر */
-            color: #E8E3D5; /* رنگ استخوانی/کاغذی پخته برای چشم */
+            background: var(--story-bg);
+            color: var(--premium-paper);
             isolation: isolate;
             }
 
@@ -1879,7 +1869,7 @@
                 background-position: center;
                 opacity: 0.38;
                 mix-blend-mode: luminosity;
-                filter: saturate(0) brightness(0.8) contrast(1.2);
+                filter: sepia(0.2) saturate(0.5) brightness(0.7) contrast(1.1);
             }
 
             .premium-atmosphere-vignette {
@@ -2248,12 +2238,13 @@
 
 
         .premium-reading-column p {
-            color: rgba(232, 227, 213, 0.85);
-            font-size: clamp(15px, 3.5vw, 17px);
+            color: var(--premium-soft);
+            font-size: clamp(16px, 3.8vw, 18px);
             font-weight: 300;
-            line-height: 2.2;
+            line-height: 2.1;
             text-align: right;
             margin-bottom: 32px;
+            letter-spacing: 0.1px;
         }
         .premium-reading-column p:first-of-type {
             position: relative;
@@ -3343,7 +3334,13 @@
                     </button>
                 </div>
             </div>
-            <div class="story-progress-bar" id="story-progress"></div>
+            <div class="analysis-header" id="analysis-header" style="display: none;">
+                <div class="analysis-phase-label" id="analysis-phase-label"></div>
+                <div class="analysis-phase-title" id="analysis-phase-title"></div>
+                <div class="analysis-progress-track">
+                    <div class="analysis-progress-fill" id="analysis-progress-fill"></div>
+                </div>
+            </div>
             <div class="slide-container" id="slides-wrapper"></div>
         </div>
 
@@ -3384,7 +3381,7 @@
         <svg viewBox="0 0 24 24" style="width: 48px; height: 48px; fill: var(--story-text-secondary); margin-bottom: 16px;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.36 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
         <h3 style="color: var(--story-white); font-weight: 300; margin-bottom: 12px; font-size: 20px;">ارتباط با سرور کُند است</h3>
         <p style="color: var(--story-text-secondary); font-size: 15px; margin-bottom: 32px; max-width: 280px; line-height: 1.8;">سیگنال‌های ذهن شما در مسیر ارتباطی گیر کرده‌اند. لطفاً اینترنت خود را بررسی کنید.</p>
-        <button class="btn-start" onclick="loadAnalysis()" style="background: transparent; border: 1px solid var(--accent-gold); color: var(--accent-gold); padding: 12px 28px; font-family: inherit; border-radius: 4px; cursor: pointer; font-size: 14px;">تلاش مجدد</button>
+        <button class="btn-start" onclick="handleNetworkRetry()" style="background: transparent; border: 1px solid var(--accent-gold); color: var(--accent-gold); padding: 12px 28px; font-family: inherit; border-radius: 4px; cursor: pointer; font-size: 14px;">تلاش مجدد</button>
     </div>
     <!-- Dummy Loading Overlay for context if needed -->
     <div id="loading-overlay" style="display: none;"></div>
@@ -3397,6 +3394,15 @@
             if(tg.setBackgroundColor) tg.setBackgroundColor('#1a1c1d');
 
             const isTelegram = (tg.initData && tg.initData.length > 0) || (tg.platform && tg.platform !== 'unknown');
+
+            let currentRetryCallback = null;
+            function handleNetworkRetry() {
+                if (currentRetryCallback) {
+                    currentRetryCallback();
+                } else {
+                    window.location.reload();
+                }
+            }
 
             let questionsDB = []; let currentIndex = 0; let userAnswers = {};
             const app = document.getElementById('app');
@@ -3695,6 +3701,7 @@
             let isComparisonFlow = false;
 
             async function loadAnalysis() {
+                currentRetryCallback = loadAnalysis;
                 isComparisonFlow = false;
                 document.getElementById('network-error').style.display = 'none';
 
@@ -3948,6 +3955,7 @@
             let currentPremiumSlideIndex = 0;
 
             async function loadInnerWorld() {
+                currentRetryCallback = loadInnerWorld;
                 const loadingOverlay = document.getElementById('loading-overlay');
                 const networkError = document.getElementById('network-error');
 
@@ -4509,12 +4517,21 @@
 
                 const container = document.getElementById('result-container');
                 const slidesWrapper = document.getElementById('slides-wrapper');
-                const progressWrapper = document.getElementById('story-progress');
+                const analysisHeader = document.getElementById('analysis-header');
                 const navWrapper = document.querySelector('.smart-nav-wrapper');
 
+                if (navWrapper) navWrapper.style.display = 'none'; // No nav buttons for comparison
+
                 slidesWrapper.innerHTML = '';
-                progressWrapper.innerHTML = '';
-                if (navWrapper) navWrapper.style.display = 'flex';
+                if(analysisHeader) {
+                    analysisHeader.style.display = 'none'; // No analysis header for comparison
+                }
+
+                slidesWrapper.style.display = 'flex';
+                slidesWrapper.style.flexDirection = 'column';
+                slidesWrapper.style.overflowY = 'auto';
+                slidesWrapper.style.paddingBottom = '120px';
+                slidesWrapper.style.gap = '30px';
 
                 let rawContent = resultText || "";
                 let sections = rawContent.split(/(?=##\s)/);
@@ -4549,25 +4566,12 @@
                     isClimax: true
                 });
 
-                currentSlideIndex = 0;
+                currentSlideIndex = 0; // Not used for comparison anymore
 
                 parsedSlides.forEach((slide, index) => {
-                    // ساخت نقاط و خطوط پیمایش (Progress Nodes)
-                    const node = document.createElement('div');
-                    node.className = slide.isClimax ? 'neural-node comparison-node climax-node' : 'neural-node comparison-node';
-                    node.id = `node-${index}`;
-                    progressWrapper.appendChild(node);
-
-                    if (index < parsedSlides.length - 1) {
-                        const link = document.createElement('div');
-                        link.className = 'neural-link comparison-link';
-                        link.id = `link-${index}`;
-                        progressWrapper.appendChild(link);
-                    }
-
                     const slideDiv = document.createElement('div');
-                    slideDiv.className = 'slide';
-                    slideDiv.id = `slide-${index}`;
+                    slideDiv.className = 'comparison-section';
+                    slideDiv.id = `comparison-section-${index}`;
 
                     // اگر اسلاید عادی باشد
                     if (!slide.isClimax) {
@@ -4857,24 +4861,14 @@
 
                 const container = document.getElementById('result-container');
                 const slidesWrapper = document.getElementById('slides-wrapper');
-                const progressWrapper = document.getElementById('story-progress');
+                const analysisHeader = document.getElementById('analysis-header');
 
                 slidesWrapper.innerHTML = '';
-                progressWrapper.innerHTML = '';
+                if(analysisHeader) {
+                    analysisHeader.style.display = 'flex';
+                }
 
                 parsedSlides.forEach((slide, index) => {
-                    const node = document.createElement('div');
-                    node.className = slide.isClimax ? 'neural-node climax-node' : 'neural-node';
-                    node.id = `node-${index}`;
-                    progressWrapper.appendChild(node);
-
-                    if (index < parsedSlides.length - 1) {
-                        const link = document.createElement('div');
-                        link.className = 'neural-link';
-                        link.id = `link-${index}`;
-                        progressWrapper.appendChild(link);
-                    }
-
                     const slideDiv = document.createElement('div');
                     slideDiv.className = 'slide';
                     slideDiv.id = `slide-${index}`;
@@ -5063,25 +5057,31 @@
 
 
             function updateStoryUI() {
+                const analysisPhaseLabel = document.getElementById('analysis-phase-label');
+                const analysisPhaseTitle = document.getElementById('analysis-phase-title');
+                const analysisProgressFill = document.getElementById('analysis-progress-fill');
+                const analysisHeader = document.getElementById('analysis-header');
+
+                if (parsedSlides[currentSlideIndex]) {
+                    const currentSlide = parsedSlides[currentSlideIndex];
+                    if (analysisHeader) {
+                        analysisHeader.style.display = currentSlide.isClimax ? 'none' : 'flex';
+                    }
+                    if (analysisPhaseLabel) {
+                        analysisPhaseLabel.textContent = currentSlide.chapter || `CHAPTER ${currentSlideIndex + 1}`;
+                    }
+                    if (analysisPhaseTitle) {
+                        analysisPhaseTitle.textContent = currentSlide.title || "تحلیل الگوها";
+                    }
+                }
+
+                if (analysisProgressFill) {
+                    const percentage = ((currentSlideIndex + 1) / parsedSlides.length) * 100;
+                    analysisProgressFill.style.width = `${percentage}%`;
+                }
 
                 parsedSlides.forEach((_, index) => {
                     const slide = document.getElementById(`slide-${index}`);
-                    const node = document.getElementById(`node-${index}`);
-                    const link = document.getElementById(`link-${index}`);
-
-                    if (index <= currentSlideIndex) {
-                        node.classList.add('active');
-                    } else {
-                        node.classList.remove('active');
-                    }
-
-                    if (link) {
-                        if (index < currentSlideIndex) {
-                            link.classList.add('active');
-                        } else {
-                            link.classList.remove('active');
-                        }
-                    }
 
                     if (index < currentSlideIndex) {
                         slide.className = 'slide passed';
