@@ -655,40 +655,35 @@
             /* Old comparison card classes removed in favor of dedicated editorial system */
 
 
-            /* 📖 Story Mode UI - Premium Experience */
+            /* =========================================================
+               PHASE 1: EDITORIAL ANALYSIS EXPERIENCE (Scoped to #result-container)
+               ========================================================= */
             #result-container {
                 position: fixed;
                 inset: 0;
                 z-index: 1000;
-
                 display: none;
                 flex-direction: column;
-
                 width: 100%;
                 height: 100%;
-
                 overflow: hidden;
-
-                padding:
-                    max(20px, env(safe-area-inset-top))
-                    var(--story-side-padding)
-                    max(20px, env(safe-area-inset-bottom));
-
-                color: var(--story-text);
-
+                padding: 0;
+                color: var(--story-text, #EFEBE0);
                 isolation: isolate;
-
-                background: var(--story-ink);
+                background: #11100e;
+                font-family: inherit;
             }
-            .story-background {
+
+            #result-container .story-background {
                 position: fixed;
                 inset: 0;
                 z-index: -1;
                 background-color: #11100e;
                 overflow: hidden;
+                pointer-events: none;
             }
 
-            .story-background-image {
+            #result-container .story-background-image {
                 position: absolute;
                 top: 0;
                 left: 0;
@@ -697,39 +692,28 @@
                 background-image: url("analysis_image.webp");
                 background-size: cover;
                 background-position: center center;
-                filter: saturate(0.85) brightness(0.65) contrast(1.05);
+                filter: saturate(0.75) brightness(0.45) contrast(1.1);
                 animation: cinematicPan 45s ease-in-out infinite alternate;
                 transition: opacity 1.5s ease;
             }
 
-            @keyframes cinematicPan {
-                0% { transform: scale(1.0) translate(0, 0); }
-                100% { transform: scale(1.08) translate(-2%, -2%); }
-            }
-
-            .story-background-scrim {
+            #result-container .story-background-scrim {
                 position: absolute;
                 inset: 0;
-                background: linear-gradient(
-                    to bottom,
-                    rgba(17, 16, 14, 0.45) 0%,
-                    rgba(17, 16, 14, 0.75) 35%,
-                    rgba(17, 16, 14, 0.92) 75%,
-                    rgba(17, 16, 14, 0.98) 100%
-                );
+                background: radial-gradient(circle at 50% 20%, rgba(20, 19, 17, 0.7) 0%, rgba(17, 16, 14, 0.95) 75%, #11100e 100%);
                 pointer-events: none;
                 z-index: 1;
             }
 
-            .story-background-vignette {
+            #result-container .story-background-vignette {
                 position: absolute;
                 inset: 0;
-                background: radial-gradient(circle at center, transparent 25%, rgba(17, 16, 14, 0.8) 100%);
+                background: radial-gradient(circle at center, transparent 30%, rgba(12, 11, 10, 0.85) 100%);
                 pointer-events: none;
                 z-index: 2;
             }
 
-            .story-film-grain {
+            #result-container .story-film-grain {
                 position: absolute;
                 inset: 0;
                 pointer-events: none;
@@ -738,98 +722,697 @@
                 background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
             }
 
-            .story-title-rule {
-                width: 36px;
-                height: 1px;
-                margin: 20px auto 24px;
-                background: rgba(239, 235, 224, 0.18);
-                opacity: 0.85;
-            }
-
-            .slide-container {
-
-                position:relative;
-
-                flex:1;
-
-
-                width:100%;
-
-
-                overflow:hidden;
-
-
-                display:flex;
-
-                justify-content:center;
-            }
-
-            .slide {
-                position: absolute;
-
+            /* Editorial Header & Progression */
+            #result-container .analysis-header {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
                 width: 100%;
-                max-height: 100%;
-
-                padding:
-                    0
-                    0
-                    clamp(110px, 16vh, 150px);
-
-                overflow-y: auto;
-
-                opacity: 0;
-
-                transform: translateY(14px);
-
-                transition:
-                    opacity 0.55s ease,
-                    transform 0.7s var(--story-ease);
-
-                pointer-events: none;
-
-                scrollbar-width: none;
-
-                scroll-behavior: smooth;
-
-                overscroll-behavior: contain;
+                max-width: 600px;
+                margin: 0 auto;
+                padding: max(14px, env(safe-area-inset-top)) 20px 8px;
+                position: relative;
+                z-index: 25;
+                flex-shrink: 0;
             }
 
-            .slide::-webkit-scrollbar {
+            #result-container .segmented-progress-bar {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                width: 100%;
+                height: 3px;
+                margin-bottom: 10px;
+            }
+
+            #result-container .progress-segment {
+                flex: 1;
+                height: 2.5px;
+                background: rgba(239, 235, 224, 0.14);
+                border-radius: 999px;
+                overflow: hidden;
+                position: relative;
+                transition: background 0.3s ease;
+            }
+
+            #result-container .progress-segment-fill {
+                width: 0%;
+                height: 100%;
+                background: var(--accent-sage, #9DB39B);
+                border-radius: 999px;
+                transition: width 0.35s ease;
+            }
+
+            #result-container .progress-segment.completed .progress-segment-fill {
+                width: 100%;
+                background: rgba(157, 179, 155, 0.55);
+            }
+
+            #result-container .progress-segment.active .progress-segment-fill {
+                width: 100%;
+                background: var(--accent-sage, #9DB39B);
+                box-shadow: 0 0 8px rgba(157, 179, 155, 0.6);
+            }
+
+            #result-container .analysis-meta-bar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                padding: 0 2px;
+            }
+
+            #result-container .analysis-chapter-badge {
+                font-size: 11.5px;
+                font-weight: 500;
+                color: var(--accent-sage, #9DB39B);
+                letter-spacing: 0.5px;
+            }
+
+            #result-container .analysis-brand-tag {
+                font-size: 11px;
+                font-weight: 400;
+                color: rgba(239, 235, 224, 0.45);
+                letter-spacing: 0.8px;
+            }
+
+            /* Slides Container & Single Slide */
+            #result-container .slide-container {
+                position: relative;
+                flex: 1;
+                width: 100%;
+                max-width: 600px;
+                margin: 0 auto;
+                overflow: hidden;
+                display: flex;
+                justify-content: center;
+            }
+
+            #result-container .slide {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                padding: 12px 20px clamp(90px, 14vh, 120px);
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                opacity: 0;
+                transform: translateY(14px);
+                transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+                pointer-events: none;
+                scrollbar-width: none;
+                scroll-behavior: smooth;
+                overscroll-behavior: contain;
+                display: flex;
+                flex-direction: column;
+            }
+
+            #result-container .slide::-webkit-scrollbar {
                 display: none;
             }
 
-            .slide.active {
+            #result-container .slide.active {
                 opacity: 1;
-
                 transform: translateY(0);
-
                 pointer-events: auto;
             }
 
-            .slide.passed {
+            #result-container .slide.passed {
                 opacity: 0;
-
-                transform: translateY(-10px);
+                transform: translateY(-12px);
             }
 
-            .slide h2 {
-                color: var(--accent-warm); /* عناوین با طلایی شامپاینی */
-                font-size: 20px;
+            /* Editorial Folio Card */
+            #result-container .editorial-folio {
+                position: relative;
+                width: 100%;
+                background: rgba(22, 21, 19, 0.72);
+                border: 1px solid rgba(210, 194, 172, 0.12);
+                border-radius: 20px;
+                padding: clamp(22px, 4.5vw, 30px) clamp(16px, 4vw, 24px);
+                box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                margin: auto 0;
+                text-align: right;
+            }
+
+            /* Executive Summary Prism Slide */
+            #result-container .executive-summary-card {
+                position: relative;
+                width: 100%;
+                background: linear-gradient(165deg, rgba(28, 27, 24, 0.85) 0%, rgba(18, 17, 15, 0.92) 100%);
+                border: 1px solid rgba(197, 160, 89, 0.22);
+                border-radius: 22px;
+                padding: clamp(24px, 5vw, 32px) clamp(18px, 4vw, 26px);
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                margin: auto 0;
+                text-align: center;
+            }
+
+            #result-container .summary-pre-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 5px 14px;
+                border-radius: 999px;
+                background: rgba(197, 160, 89, 0.1);
+                border: 1px solid rgba(197, 160, 89, 0.25);
+                color: var(--accent-warm, #D2C2AC);
+                font-size: 11.5px;
                 font-weight: 500;
-                margin-bottom: 25px;
-                line-height: 1.5;
-                letter-spacing: 1px;
-                text-shadow: 0 4px 20px rgba(212, 175, 55, 0.15);
+                letter-spacing: 0.5px;
+                margin-bottom: 16px;
             }
 
-            .slide p {
-                color: rgba(253, 251, 247, 0.85); /* کمی نرم‌تر از سفید خالص */
-                font-size: 15px;
+            #result-container .summary-archetype-title {
+                font-size: clamp(24px, 6.5vw, 32px);
+                font-weight: 700;
+                color: #FFFFFF;
+                line-height: 1.35;
+                margin: 0 0 8px 0;
+                text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+            }
+
+            #result-container .summary-archetype-sub {
+                font-size: 13.5px;
+                color: var(--accent-sage, #9DB39B);
+                font-weight: 400;
+                margin: 0 0 18px 0;
+            }
+
+            #result-container .summary-divider {
+                width: 44px;
+                height: 1.5px;
+                background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.5), transparent);
+                margin: 0 auto 20px;
+            }
+
+            #result-container .summary-core-takeaway {
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.07);
+                border-radius: 14px;
+                padding: 16px 18px;
+                margin-bottom: 22px;
+                text-align: right;
+            }
+
+            #result-container .summary-core-takeaway-kicker {
+                font-size: 11px;
+                color: var(--accent-warm, #D2C2AC);
+                font-weight: 500;
+                margin-bottom: 6px;
+            }
+
+            #result-container .summary-core-takeaway-text {
+                font-size: 14.5px;
+                color: rgba(244, 241, 234, 0.92);
+                line-height: 1.95;
+                margin: 0;
                 font-weight: 300;
-                line-height: 2; /* فاصله‌گذاری اتمسفریک بین خطوط */
+            }
+
+            #result-container .summary-roadmap-box {
+                text-align: right;
+                background: rgba(0, 0, 0, 0.2);
+                border-radius: 14px;
+                padding: 14px 16px;
+                margin-bottom: 8px;
+            }
+
+            #result-container .summary-roadmap-title {
+                font-size: 11.5px;
+                color: rgba(239, 235, 224, 0.5);
+                font-weight: 500;
+                margin-bottom: 10px;
+            }
+
+            #result-container .summary-roadmap-list {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
+
+            #result-container .summary-roadmap-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 13px;
+                color: rgba(239, 235, 224, 0.85);
+            }
+
+            #result-container .summary-roadmap-dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--accent-sage, #9DB39B);
+                opacity: 0.7;
+                flex-shrink: 0;
+            }
+
+            /* Chapter Title & Kicker */
+            #result-container .editorial-kicker {
+                color: var(--accent-sage, #9DB39B);
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                margin-bottom: 8px;
+                text-align: center;
+                opacity: 0.9;
+            }
+
+            #result-container .editorial-title {
+                margin: 0 0 14px 0;
+                color: #FFFFFF;
+                font-size: clamp(21px, 5.5vw, 27px);
+                line-height: 1.4;
+                font-weight: 700;
+                text-align: center;
+                text-shadow: 0 3px 15px rgba(0, 0, 0, 0.35);
+            }
+
+            #result-container .editorial-rule {
+                width: 32px;
+                height: 1.5px;
+                margin: 0 auto 20px;
+                background: linear-gradient(90deg, transparent, rgba(157, 179, 155, 0.6), transparent);
+            }
+
+            #result-container .editorial-whisper-box {
+                margin: 0 0 20px 0;
+                padding: 12px 16px;
+                background: rgba(157, 179, 155, 0.05);
+                border-right: 2px solid var(--accent-sage, #9DB39B);
+                border-radius: 0 8px 8px 0;
+                text-align: right;
+            }
+
+            #result-container .editorial-whisper-text {
+                font-size: 13.5px;
+                line-height: 1.85;
+                color: rgba(239, 235, 224, 0.8);
+                font-style: normal;
+                margin: 0;
+                font-weight: 400;
+            }
+
+            #result-container .editorial-body {
+                line-height: 2.15;
+                font-size: clamp(14.5px, 3.8vw, 16px);
+                color: rgba(244, 241, 234, 0.9);
+                font-weight: 300;
                 text-align: justify;
-                text-shadow: none; /* حذف سایه‌های کثیف‌کننده متن طولانی */
-                margin-bottom: 15px;
+                text-justify: inter-word;
+            }
+
+            #result-container .editorial-body p {
+                margin: 0 0 16px 0;
+            }
+
+            #result-container .editorial-body p:last-child {
+                margin-bottom: 0;
+            }
+
+            #result-container .soul-quote {
+                margin: 20px 0;
+                padding: 14px 18px;
+                background: rgba(197, 160, 89, 0.06);
+                border-right: 2.5px solid var(--accent-gold, #C5A059);
+                border-radius: 0 10px 10px 0;
+                color: #FFF6E5;
+                font-size: 14.5px;
+                line-height: 1.95;
+                font-weight: 400;
+            }
+
+            #result-container .soul-list {
+                margin: 18px 0;
+                padding: 0 18px 0 0;
+                list-style: none;
+                border-right: 1.5px solid rgba(239, 235, 224, 0.15);
+            }
+
+            #result-container .soul-list li {
+                position: relative;
+                margin-bottom: 10px;
+                line-height: 1.9;
+                font-size: 14.5px;
+                color: rgba(239, 235, 224, 0.88);
+            }
+
+            #result-container .soul-list li::before {
+                content: "•";
+                position: absolute;
+                right: -14px;
+                color: var(--accent-sage, #9DB39B);
+                font-size: 16px;
+            }
+
+            /* Redesigned Cognitive Radar Presentation */
+            #result-container .radar-presentation-card {
+                position: relative;
+                width: 100%;
+                background: rgba(20, 21, 19, 0.8);
+                border: 1px solid rgba(157, 179, 155, 0.18);
+                border-radius: 22px;
+                padding: clamp(22px, 4.5vw, 28px) clamp(16px, 4vw, 22px);
+                box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                margin: auto 0;
+                text-align: center;
+            }
+
+            #result-container .radar-stage-box {
+                position: relative;
+                width: 270px;
+                height: 270px;
+                margin: 10px auto 18px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            #result-container .radar-pulse-ambient {
+                position: absolute;
+                inset: 15px;
+                background: radial-gradient(circle, rgba(157, 179, 155, 0.14) 0%, rgba(157, 179, 155, 0.03) 45%, transparent 70%);
+                border-radius: 50%;
+                filter: blur(25px);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            #result-container #sakinorva-canvas {
+                width: 100%;
+                height: 100%;
+                position: relative;
+                z-index: 1;
+            }
+
+            /* Cognitive Hierarchy Matrix (Connecting Chart to Real Psychology) */
+            #result-container .cognitive-matrix-box {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                width: 100%;
+                margin-top: 14px;
+                text-align: right;
+            }
+
+            #result-container .cognitive-matrix-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 10px 14px;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                border-radius: 12px;
+                font-size: 13px;
+            }
+
+            #result-container .cognitive-matrix-label {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: rgba(239, 235, 224, 0.8);
+            }
+
+            #result-container .cognitive-matrix-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+            }
+
+            #result-container .cognitive-matrix-dot.dominant {
+                background: var(--accent-sage, #9DB39B);
+                box-shadow: 0 0 6px rgba(157, 179, 155, 0.7);
+            }
+
+            #result-container .cognitive-matrix-dot.auxiliary {
+                background: var(--accent-warm, #D2C2AC);
+                box-shadow: 0 0 6px rgba(210, 194, 172, 0.6);
+            }
+
+            #result-container .cognitive-matrix-dot.inferior {
+                background: #8A8175;
+            }
+
+            #result-container .cognitive-matrix-val {
+                font-family: system-ui, -apple-system, sans-serif;
+                font-size: 12px;
+                color: var(--accent-sage, #9DB39B);
+                font-weight: 600;
+            }
+
+            #result-container .radar-footnote-tip {
+                margin-top: 12px;
+                font-size: 11.5px;
+                color: rgba(239, 235, 224, 0.45);
+                line-height: 1.7;
+            }
+
+            /* Redesigned Contextual Navigation */
+            #result-container .smart-nav-wrapper {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                width: 100%;
+                background: linear-gradient(to top, #11100e 75%, rgba(17, 16, 14, 0.85) 45%, transparent);
+                padding: 14px 20px max(16px, env(safe-area-inset-bottom));
+                z-index: 40;
+                display: flex;
+                justify-content: center;
+                pointer-events: none;
+            }
+
+            #result-container .nav-container {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                width: min(100%, 540px);
+                pointer-events: auto;
+            }
+
+            #result-container .nav-btn-continue {
+                flex: 1;
+                min-height: 52px;
+                background: #F4F1EA;
+                color: #12110F;
+                border: none;
+                border-radius: 14px;
+                font-family: inherit;
+                font-size: 15px;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                cursor: pointer;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+                transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.15s ease;
+                user-select: none;
+            }
+
+            #result-container .nav-btn-continue:active {
+                transform: scale(0.98);
+                background: #E6E2D8;
+            }
+
+            #result-container .nav-btn-continue svg {
+                width: 18px;
+                height: 18px;
+                fill: currentColor;
+                transition: transform 0.2s ease;
+            }
+
+            #result-container .nav-btn-continue.nav-btn-climax-teaser {
+                background: linear-gradient(135deg, rgba(157, 179, 155, 0.18) 0%, rgba(210, 194, 172, 0.22) 100%);
+                color: #FFFFFF;
+                border: 1px solid rgba(210, 194, 172, 0.4);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            }
+
+            #result-container .nav-btn-back {
+                flex: 0 0 auto;
+                min-height: 52px;
+                min-width: 52px;
+                padding: 0 16px;
+                background: rgba(239, 235, 224, 0.06);
+                color: rgba(239, 235, 224, 0.7);
+                border: 1px solid rgba(239, 235, 224, 0.12);
+                border-radius: 14px;
+                font-family: inherit;
+                font-size: 14px;
+                font-weight: 400;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                user-select: none;
+            }
+
+            #result-container .nav-btn-back:active {
+                background: rgba(239, 235, 224, 0.12);
+                color: #FFFFFF;
+                transform: scale(0.97);
+            }
+
+            #result-container .nav-btn-back svg {
+                width: 18px;
+                height: 18px;
+                fill: currentColor;
+            }
+
+            /* Redesigned .analysis-climax-card (Introspective & Non-salesy) */
+            #result-container .analysis-climax-card {
+                position: relative;
+                width: 100%;
+                max-width: 520px;
+                margin: auto 0;
+                padding: clamp(24px, 5vh, 36px) clamp(18px, 4vw, 26px);
+                background: linear-gradient(165deg, rgba(24, 23, 20, 0.88) 0%, rgba(16, 15, 13, 0.94) 100%);
+                border: 1px solid rgba(197, 160, 89, 0.25);
+                border-radius: 24px;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+            }
+
+            #result-container .analysis-climax-kicker {
+                color: var(--accent-warm, #D2C2AC);
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 1.8px;
+                text-transform: uppercase;
+                opacity: 0.95;
+            }
+
+            #result-container .analysis-climax-title {
+                color: #FFFFFF;
+                font-size: clamp(24px, 6vw, 30px);
+                font-weight: 700;
+                line-height: 1.35;
+                margin: 0;
+                text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
+            }
+
+            #result-container .analysis-climax-rule {
+                width: 36px;
+                height: 1.5px;
+                background: var(--accent-gold, #C5A059);
+                opacity: 0.6;
+                margin: -4px 0 2px 0;
+            }
+
+            #result-container .analysis-climax-desc {
+                color: rgba(239, 235, 224, 0.85);
+                font-size: 14.5px;
+                line-height: 2.05;
+                margin: 0;
+                max-width: 440px;
+                font-weight: 300;
+                text-align: justify;
+                text-justify: inter-word;
+            }
+
+            #result-container .analysis-climax-pillars {
+                display: flex;
+                flex-direction: column;
+                gap: 9px;
+                width: 100%;
+                max-width: 420px;
+                margin: 4px 0 8px;
+                text-align: right;
+            }
+
+            #result-container .analysis-climax-pillar {
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                font-size: 13.5px;
+                color: rgba(244, 241, 234, 0.9);
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(197, 160, 89, 0.12);
+                border-radius: 12px;
+                padding: 10px 14px;
+                line-height: 1.8;
+            }
+
+            #result-container .analysis-climax-pillar-bullet {
+                color: var(--accent-gold, #C5A059);
+                font-size: 13px;
+                flex-shrink: 0;
+                margin-top: 2px;
+            }
+
+            #result-container .analysis-cta-primary-btn {
+                background: #F4F1EA;
+                color: #12110F;
+                border: none;
+                padding: 16px 28px;
+                border-radius: 14px;
+                font-size: 15.5px;
+                font-weight: 600;
+                font-family: inherit;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                width: 100%;
+                max-width: 330px;
+                min-height: 52px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+                transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            }
+
+            #result-container .analysis-cta-primary-btn:active {
+                transform: scale(0.98);
+                background: #E8E4DA;
+            }
+
+            #result-container .analysis-cta-micro {
+                font-size: 11.5px;
+                color: rgba(239, 235, 224, 0.45);
+                font-weight: 300;
+                letter-spacing: 0.3px;
+            }
+
+            #result-container .analysis-cta-secondary-btn {
+                background: transparent;
+                border: 1px solid rgba(210, 194, 172, 0.25);
+                color: var(--accent-warm, #D2C2AC);
+                padding: 10px 20px;
+                border-radius: 10px;
+                font-size: 13px;
+                font-family: inherit;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                margin-top: 4px;
+                transition: all 0.2s ease;
+            }
+
+            #result-container .analysis-cta-secondary-btn:active {
+                background: rgba(210, 194, 172, 0.08);
+                transform: scale(0.98);
             }
 
            /* 🔘 Floating Continue Button */
@@ -3703,162 +4286,7 @@
             background: rgba(210, 194, 172, 0.08);
             transform: scale(0.98);
         }
-
-        /* =========================================================
-           ANALYSIS CLIMAX & PENULTIMATE CTA OVERHAUL
-           ========================================================= */
-        .analysis-climax-card {
-            width: 100%;
-            max-width: 520px;
-            margin: 0 auto;
-            padding: clamp(24px, 5vh, 36px) clamp(16px, 4vw, 28px);
-            background: rgba(22, 23, 22, 0.65);
-            border: 1px solid rgba(157, 179, 155, 0.15);
-            border-radius: 24px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 18px;
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-        }
-
-        .analysis-climax-kicker {
-            color: var(--accent-sage);
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            opacity: 0.9;
-        }
-
-        .analysis-climax-title {
-            color: var(--story-white);
-            font-size: clamp(26px, 6.2vw, 34px);
-            font-weight: 600;
-            line-height: 1.35;
-            margin: 0;
-            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
-        }
-
-        .analysis-climax-rule {
-            width: 32px;
-            height: 1.5px;
-            background: var(--accent-sage);
-            opacity: 0.5;
-            margin: -4px 0 2px 0;
-        }
-
-        .analysis-climax-desc {
-            color: var(--story-text-secondary);
-            font-size: 15px;
-            line-height: 2.1;
-            margin: 0;
-            max-width: 420px;
-            font-weight: 300;
-        }
-
-        .analysis-climax-pillars {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            width: 100%;
-            max-width: 400px;
-            margin: 6px 0;
-            text-align: right;
-        }
-
-        .analysis-climax-pillar {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            font-size: 13.5px;
-            color: var(--story-text-primary);
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(157, 179, 155, 0.1);
-            border-radius: 12px;
-            padding: 10px 14px;
-            line-height: 1.8;
-        }
-
-        .analysis-climax-pillar-bullet {
-            color: var(--accent-sage);
-            font-size: 14px;
-            flex-shrink: 0;
-        }
-
-        .analysis-cta-primary-btn {
-            background: #F4F1EA;
-            color: #171817;
-            border: none;
-            padding: 16px 28px;
-            border-radius: 14px;
-            font-size: 16px;
-            font-weight: 600;
-            font-family: inherit;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            width: 100%;
-            max-width: 320px;
-            min-height: 54px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-        }
-
-        .analysis-cta-primary-btn:active {
-            transform: scale(0.98);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-        }
-
-        .analysis-cta-micro {
-            font-size: 12px;
-            color: var(--story-text-faint);
-            font-weight: 300;
-            letter-spacing: 0.5px;
-        }
-
-        .analysis-cta-secondary-btn {
-            background: transparent;
-            border: 1px solid rgba(157, 179, 155, 0.25);
-            color: var(--accent-sage);
-            padding: 10px 20px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-family: inherit;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 4px;
-            transition: all 0.2s ease;
-        }
-
-        .analysis-cta-secondary-btn:active {
-            background: rgba(157, 179, 155, 0.08);
-            transform: scale(0.98);
-        }
-
-        /* Penultimate navigation teaser button polish */
-        .nav-btn.nav-btn-climax-teaser {
-            background: rgba(210, 194, 172, 0.12);
-            color: var(--story-white);
-            border: 1px solid rgba(210, 194, 172, 0.3);
-            border-radius: 20px;
-            padding: 6px 18px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .nav-btn.nav-btn-climax-teaser:active {
-            background: rgba(210, 194, 172, 0.22);
-            transform: scale(0.97);
-        }
-
+        /* Legacy climax styles consolidated into scoped #result-container block */
         </style>
     <body>
 
@@ -5761,20 +6189,71 @@
                 hidePremiumInnerWorld();
                 hideNetworkError();
 
-                parsedSlides = parseMarkdownToSlides(data.report_text);
+                const chapters = parseMarkdownToSlides(data.report_text);
 
-                if(data.sakinorva_result) {
+                // Classical Jungian Archetype mapping for instant perception
+                const archetypes = {
+                    'INTJ': { title: 'معمار ادراک', latin: 'The Architect', desc: 'دیده‌بانی ساختارها و معنای پنهان پدیده‌ها' },
+                    'INFJ': { title: 'دیده‌بان معنا', latin: 'The Observer', desc: 'کشف لایه‌های زیرین احساس و روان انسانی' },
+                    'INTP': { title: 'فیلسوف منطق', latin: 'The Logician', desc: 'شکافتن الگوها و مهندسی مفهومی جهان' },
+                    'INFP': { title: 'کاشف ژرفا', latin: 'The Visionary', desc: 'اصالت درون و هم‌نوایی با ارزش‌های فردی' },
+                    'ENTJ': { title: 'فرمانده تدبیر', latin: 'The Commander', desc: 'راهبردگری عینی و سامان‌بخشی به سیستم‌ها' },
+                    'ENFJ': { title: 'راهنمای دگرگونی', latin: 'The Catalyst', desc: 'الهام‌بخشی و پیوند دادن قلب‌ها و آرمان‌ها' },
+                    'ENTP': { title: 'نوآور چالش', latin: 'The Innovator', desc: 'بازی با ایده‌ها و دگرگون‌سازی مرزهای فکر' },
+                    'ENFP': { title: 'طراح افق‌ها', latin: 'The Idealist', desc: 'پروانه‌وار میان امکان‌ها و ظرفیت‌های آدمی' },
+                    'ISTJ': { title: 'نگهبان بنیادها', latin: 'The Inspector', desc: 'ثبات، وظیفه‌شناسی و استواری در روش‌ها' },
+                    'ISFJ': { title: 'حامی خاموش', latin: 'The Protector', desc: 'وفاداری عمیق، مراقبت بی‌هیاهو و حافظ صلح' },
+                    'ESTJ': { title: 'مدیر ساختار', latin: 'The Executive', desc: 'انضباط اجرایی و واقع‌گرایی سازمان‌یافته' },
+                    'ESFJ': { title: 'پیونددهنده جمع', latin: 'The Provider', desc: 'گرما، هماهنگی اجتماعی و همدلی عملی' },
+                    'ISTP': { title: 'استاد زبردست', latin: 'The Virtuoso', desc: 'خونسردی در بحران و چاره‌گری عمل‌گرایانه' },
+                    'ISFP': { title: 'آفریننده بی‌صدا', latin: 'The Composer', desc: 'زیبایی‌شناسی حسی و زیستن در هماهنگی با لحظه' },
+                    'ESTP': { title: 'پیشتاز عمل', latin: 'The Dynamo', desc: 'جسارت در خطرپذیری و هوشیاری نبض رخدادها' },
+                    'ESFP': { title: 'طنین زندگی', latin: 'The Performer', desc: 'حضور پرشور، انعطاف‌پذیری و شادمانی زیسته' }
+                };
+
+                const userType = data.sakinorva_result?.myers_type ? data.sakinorva_result.myers_type.toUpperCase() : '';
+                const archetypeInfo = archetypes[userType] || { title: 'کارنامه ادراک ذهن', latin: 'Mental Perception', desc: 'سفری در هندسه ادراک و کارکردهای شناختی روان' };
+
+                parsedSlides = [];
+
+                // 1. Executive Summary Slide (Prism of Perception)
+                let coreTakeaway = '';
+                if (chapters.length > 0 && chapters[0].content) {
+                    const firstP = chapters[0].content.split('\n\n')[0].replace(/^[>#\-\*\s]+/, '').trim();
+                    coreTakeaway = firstP.length > 200 ? firstP.substring(0, 195) + '...' : firstP;
+                }
+                if (!coreTakeaway) {
+                    coreTakeaway = 'این پرونده ترسیم‌گر ساختار ادراک، شیوه پردازش داده‌ها و کارکردهای شناختی ذهن شماست.';
+                }
+
+                parsedSlides.push({
+                    isSummary: true,
+                    title: 'چکیده ادراک',
+                    userType: userType,
+                    archetype: archetypeInfo,
+                    takeaway: coreTakeaway,
+                    roadmap: chapters.slice(0, 4).map(c => c.title)
+                });
+
+                // 2. Narrative Content Chapters
+                chapters.forEach((ch, idx) => {
+                    ch.chapterIndex = idx + 1;
+                    parsedSlides.push(ch);
+                });
+
+                // 3. Cognitive Radar Presentation Slide
+                if (data.sakinorva_result) {
                     parsedSlides.push({
-                        title:" الگوی شناختی",
-                        content: "",
+                        title: 'هندسه شناختی',
+                        content: '',
                         isChart: true,
                         chartData: data.sakinorva_result
                     });
                 }
 
-                // Add Premium/Final Slide
+                // 4. Climax / Inner World Invitation Slide
                 parsedSlides.push({
-                    title: "جهان درون شما",
+                    title: 'جهان درون شما',
                     isClimax: true
                 });
 
@@ -5787,11 +6266,6 @@
 
                 if (slidesWrapper) {
                     slidesWrapper.innerHTML = '';
-                    slidesWrapper.style.display = '';
-                    slidesWrapper.style.flexDirection = '';
-                    slidesWrapper.style.overflowY = '';
-                    slidesWrapper.style.paddingBottom = '';
-                    slidesWrapper.style.gap = '';
                 }
 
                 if (analysisHeader) {
@@ -5802,7 +6276,7 @@
                     navWrapper.style.display = 'flex';
                 }
 
-                const bgImg = document.querySelector('.story-background-image');
+                const bgImg = document.querySelector('#result-container .story-background-image');
                 if (bgImg) bgImg.style.backgroundImage = 'url("analysis_image.webp")';
 
                 parsedSlides.forEach((slide, index) => {
@@ -5810,100 +6284,166 @@
                     slideDiv.className = 'slide';
                     slideDiv.id = `slide-${index}`;
 
-                    if (slide.isClimax) {
-                         slideDiv.innerHTML = `
-                        <div class="analysis-climax-card">
-                            <div class="analysis-climax-kicker">فصل پایانی • افق عمیق‌تر</div>
-                            <h2 class="analysis-climax-title">جهان درون شما</h2>
-                            <div class="analysis-climax-rule" aria-hidden="true"></div>
-                            
-                            <p class="analysis-climax-desc">
-                                این پرونده نخستین گام در ترسیم هندسه‌ی ذهن شما بود؛ جایی که کارکردهای شناختی شکل می‌گیرند. اما شناخت واقعی زمانی آغاز می‌شود که نقاب‌ها کنار بروند و به جهان درون سفر کنید.
-                            </p>
-
-                            <div class="analysis-climax-pillars">
-                                <div class="analysis-climax-pillar">
-                                    <span class="analysis-climax-pillar-bullet">✧</span>
-                                    <span>کالبدشکافی سایه‌ها و عملکردهای ناهشیار روان</span>
-                                </div>
-                                <div class="analysis-climax-pillar">
-                                    <span class="analysis-climax-pillar-bullet">✧</span>
-                                    <span>الگوهای رفتاری پنهان در لحظات بحران، تنش و سکوت</span>
-                                </div>
-                                <div class="analysis-climax-pillar">
-                                    <span class="analysis-climax-pillar-bullet">✧</span>
-                                    <span>نقشه‌ی راه اختصاصی برای تعالی، فردیت‌یابی و رشد درون</span>
-                                </div>
-                            </div>
-
-                            <button id="btn-submit-order" class="analysis-cta-primary-btn" onclick="handleCreateTelegramOrder(event)">
-                                <span>ورود به جهان درون شما</span>
-                                <span class="btn-arrow">←</span>
-                            </button>
-                            <span class="analysis-cta-micro">تحلیل اختصاصی و عمیق‌ترین لایه شخصیت • دسترسی کامل</span>
-
-                            <button class="analysis-cta-secondary-btn" onclick="goToSlide(0)">
-                                <span>مرور دوباره تحلیل از ابتدا</span>
-                            </button>
-                        </div>
-                    `;
-                    }
-                    else if(slide.isChart) {
-                        const userType = slide.chartData.myers_type || "";
+                    if (slide.isSummary) {
+                        // Executive Summary Render
+                        const roadmapItems = (slide.roadmap || []).map((itemTitle, i) => `
+                            <li class="summary-roadmap-item">
+                                <span class="summary-roadmap-dot"></span>
+                                <span><b>پرده ${i + 1}:</b> ${itemTitle}</span>
+                            </li>
+                        `).join('');
 
                         slideDiv.innerHTML = `
-                            <div class="glass-card chart-slide" style="display:flex; flex-direction:column; justify-content:center; align-items:center; padding: 30px 20px;">
-                                <div class="glass-card-content" style="width:100%; text-align:center; position:relative;">
+                            <div class="executive-summary-card">
+                                <div class="summary-pre-badge">✦ منشور بنیادین ادراک</div>
+                                <h1 class="summary-archetype-title">${slide.archetype.title} ${slide.userType ? `(${slide.userType})` : ''}</h1>
+                                <div class="summary-archetype-sub">${slide.archetype.desc}</div>
+                                <div class="summary-divider" aria-hidden="true"></div>
+                                
+                                <div class="summary-core-takeaway">
+                                    <div class="summary-core-takeaway-kicker">برداشت محوری از ساختار روان شما:</div>
+                                    <p class="summary-core-takeaway-text">«${slide.takeaway}»</p>
+                                </div>
 
-                                    <h2 style="text-align: center; margin: 0 0 5px 0; color: var(--accent-sage); font-weight:700; font-size:26px; text-shadow: 0 4px 15px rgba(0,0,0,0.3); letter-spacing: normal;">${slide.title}</h2>
-                                    <p style="color: rgba(255,255,255,0.6); font-size:13px; font-weight:300; margin-bottom:30px; letter-spacing: normal;">فضای هندسی ادراک و تصمیم‌گیری ${userType ? `(${userType})` : ''}</p>
+                                <div class="summary-roadmap-box">
+                                    <div class="summary-roadmap-title">نقشه فصول پیش‌رو در این پرونده:</div>
+                                    <ul class="summary-roadmap-list">
+                                        ${roadmapItems}
+                                    </ul>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    else if (slide.isClimax) {
+                        // Refined Climax Card
+                        slideDiv.innerHTML = `
+                            <div class="analysis-climax-card">
+                                <div class="analysis-climax-kicker">فصل پایانی • افق ناخودآگاه</div>
+                                <h2 class="analysis-climax-title">عبور از نقاب‌ها و سفر به جهان درون</h2>
+                                <div class="analysis-climax-rule" aria-hidden="true"></div>
+                                
+                                <p class="analysis-climax-desc">
+                                    آنچه تا این نقطه خواندید، نقشه‌ی هندسی ادراک و کارکردهای خودآگاه ذهن شما بود. اما شناخت عمیق زمانی آغاز می‌شود که نقاب‌ها کنار بروند و سایه‌های پنهان روان کشف شوند.
+                                </p>
 
-                                    <div style="position:relative; width:280px; height:280px; margin:0 auto; display:flex; justify-content:center; align-items:center;">
-                                        <div class="chart-pulse-bg" style="opacity: 0.7;"></div>
-                                        <canvas id="sakinorva-canvas" style="width: 100%; height: 100%; position:relative; z-index:1; filter: drop-shadow(0 0 10px rgba(0,0,0,0.2));"></canvas>
+                                <div class="analysis-climax-pillars">
+                                    <div class="analysis-climax-pillar">
+                                        <span class="analysis-climax-pillar-bullet">✧</span>
+                                        <span>کالبدشکافی سایه‌ها، ریشه‌های اضطراب و عملکردهای ناهشیار</span>
                                     </div>
-
-                                    <div style="margin-top: 35px; padding: 14px 20px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; display: inline-flex; align-items: center; gap: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); backdrop-filter: blur(8px);">
-                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-sage)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.9;"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                                        <span style="color: rgba(255,255,255,0.7); font-size: 12px; font-weight: 300; letter-spacing: 0.2px; text-align: right; line-height: 1.7;">
-                                            برای درک معنای این نمادها، بخش <br>
-                                            <b style="color: var(--accent-sage); font-weight: 600;">«این تحلیل چطور کار می‌کند؟»</b> را در ربات ببینید.
-                                        </span>
+                                    <div class="analysis-climax-pillar">
+                                        <span class="analysis-climax-pillar-bullet">✧</span>
+                                        <span>الگوهای تکرارشونده در روابط، لحظات تنش و گره‌های ارتباطی</span>
                                     </div>
+                                    <div class="analysis-climax-pillar">
+                                        <span class="analysis-climax-pillar-bullet">✧</span>
+                                        <span>نقشه‌ی اختصاصی فردیت‌یابی و رشد یکپارچه در مکتب کارل یونگ</span>
+                                    </div>
+                                </div>
+
+                                <button id="btn-submit-order" class="analysis-cta-primary-btn" onclick="handleCreateTelegramOrder(event)">
+                                    <span>ورود به دفتر جهان درون</span>
+                                    <span class="btn-arrow">←</span>
+                                </button>
+                                <span class="analysis-cta-micro">تحلیل اختصاصی و عمیق‌ترین لایه ناخودآگاه • دسترسی کامل</span>
+
+                                <button class="analysis-cta-secondary-btn" onclick="goToSlide(0)">
+                                    <span>مرور دوباره کارنامه از ابتدا</span>
+                                </button>
+                            </div>
+                        `;
+                    }
+                    else if (slide.isChart) {
+                        // Cognitive Hierarchy Matrix from Real Data
+                        const rawScores = slide.chartData?.function_scores || {};
+                        const functionMap = {
+                            'ni': { name: 'شهود درون‌ریز', code: 'Ni' },
+                            'ne': { name: 'شهود برون‌ریز', code: 'Ne' },
+                            'ti': { name: 'تفکر درون‌ریز', code: 'Ti' },
+                            'te': { name: 'تفکر برون‌ریز', code: 'Te' },
+                            'fi': { name: 'احساس درون‌ریز', code: 'Fi' },
+                            'fe': { name: 'احساس برون‌ریز', code: 'Fe' },
+                            'si': { name: 'حس درون‌ریز', code: 'Si' },
+                            'se': { name: 'حس برون‌ریز', code: 'Se' }
+                        };
+
+                        const sortedFuncs = Object.keys(functionMap).map(k => ({
+                            key: k,
+                            name: functionMap[k].name,
+                            code: functionMap[k].code,
+                            score: parseFloat(rawScores[k] || 0)
+                        })).sort((a, b) => b.score - a.score);
+
+                        const domFunc = sortedFuncs[0] || { code: 'Ni', name: 'شهود درون‌ریز', score: 0 };
+                        const auxFunc = sortedFuncs[1] || { code: 'Te', name: 'تفکر برون‌ریز', score: 0 };
+                        const infFunc = sortedFuncs[sortedFuncs.length - 1] || { code: 'Se', name: 'حس برون‌ریز', score: 0 };
+
+                        const userTypeStr = slide.chartData.myers_type || "";
+
+                        slideDiv.innerHTML = `
+                            <div class="radar-presentation-card">
+                                <div class="editorial-kicker">الگوی یونگی • آزمون ساکی‌نوروا</div>
+                                <h2 class="editorial-title">هندسه کارکردهای شناختی ${userTypeStr ? `(${userTypeStr})` : ''}</h2>
+                                <div class="editorial-rule" aria-hidden="true"></div>
+
+                                <div class="radar-stage-box">
+                                    <div class="radar-pulse-ambient"></div>
+                                    <canvas id="sakinorva-canvas"></canvas>
+                                </div>
+
+                                <div class="cognitive-matrix-box">
+                                    <div class="cognitive-matrix-row">
+                                        <div class="cognitive-matrix-label">
+                                            <span class="cognitive-matrix-dot dominant"></span>
+                                            <span><b>کارکرد پیشران (غالب):</b> ${domFunc.code} • ${domFunc.name}</span>
+                                        </div>
+                                        <span class="cognitive-matrix-val">${domFunc.score.toFixed(1)}</span>
+                                    </div>
+                                    <div class="cognitive-matrix-row">
+                                        <div class="cognitive-matrix-label">
+                                            <span class="cognitive-matrix-dot auxiliary"></span>
+                                            <span><b>کارکرد همیار (کمکی):</b> ${auxFunc.code} • ${auxFunc.name}</span>
+                                        </div>
+                                        <span class="cognitive-matrix-val">${auxFunc.score.toFixed(1)}</span>
+                                    </div>
+                                    <div class="cognitive-matrix-row">
+                                        <div class="cognitive-matrix-label">
+                                            <span class="cognitive-matrix-dot inferior"></span>
+                                            <span><b>کارکرد فرودست (سایه روزمره):</b> ${infFunc.code} • ${infFunc.name}</span>
+                                        </div>
+                                        <span class="cognitive-matrix-val">${infFunc.score.toFixed(1)}</span>
+                                    </div>
+                                </div>
+
+                                <div class="radar-footnote-tip">
+                                    این هندسه، توازن جریان توجه روان شما را نشان می‌دهد. کارکرد غالب لنز اصلی تصمیم‌گیری و کارکرد فرودست کانون اصلی خستگی ذهنی شماست.
                                 </div>
                             </div>
                         `;
                     }
                     else {
+                        // Narrative Folio Chapter
                         const cleanTitle = slide.title.replace(/^\d+\.\s*/, '').replace(/<\/?[^>]+(>|$)/g, "").replace(/\*/g, '');
-                        let safeTitle = cleanTitle.replace(/([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD10-\uDDFF])/g, '<span class="emoji-preserve">$1</span>');
                         const meta = getSlideMeta(cleanTitle);
 
                         const safeContent = (slide.content || "");
+                        let processedText = safeContent.replace(/\*\*(.*?)\*\*/g, '<strong style="color: #FFFFFF; font-weight: 600;">$1</strong>');
 
-                        // ۱. تبدیل کلمات ستاره‌دار به تگ هایلایت
-                        let processedText = safeContent.replace(/\*\*(.*?)\*\*/g, '<span class="text-highlight">$1</span>');
-
-                        // ۲. جداسازی هوشمند خطوط نقل‌قول پیش از تفکیک پاراگراف‌ها (برای جلوگیری از سقوط دیو داخل p)
-                        // این رگکس مطمئن می‌شود اطراف خطوط > حتماً فضای خالی بلاک وجود دارد
                         let normalizedText = processedText
                             .replace(/(?:^|\n)(>[^\n]*)/g, '\n\n$1\n\n')
                             .replace(/\n\n\n+/g, '\n\n');
 
-                        // ۳. شکستن متن به بلاک‌های مستقل
                         let paragraphs = normalizedText.split(/\n\n+/);
 
                         let formattedContent = paragraphs.map(para => {
                             para = para.trim();
                             if (!para) return '';
 
-                            // الف) اگر بلاک با > شروع شده، آن را به باکس نقل‌قول (Soul Quote) تبدیل کن
                             if (para.startsWith('>')) {
                                 let cleanQuote = para.replace(/^>\s*/mg, '').trim();
                                 return `<div class="soul-quote">${cleanQuote.replace(/\n/g, '<br>')}</div>`;
                             }
 
-                            // ب) اگر شامل بولت‌پوینت بود، به لیست تبدیلش کن
                             if (para.includes('\n- ') || para.startsWith('- ') || para.includes('\n* ') || para.startsWith('* ')) {
                                 let lines = para.split('\n');
                                 let listHtml = '<ul class="soul-list">';
@@ -5921,50 +6461,27 @@
                                 return textBeforeList + listHtml;
                             }
 
-                            // ج) پاراگراف معمولی با مدیریت اینترهای داخلی
                             return `<p>${para.replace(/\n/g, '<br>')}</p>`;
                         }).join('');
 
-                        const chapterBlock = meta.chapter ? `
-                            <div class="story-chapter" style="color: var(--accent-sage); font-weight: 600; letter-spacing: 1px; margin-bottom: 8px;">
-                                ${meta.chapter}
-                            </div>
-                        ` : "";
-
                         const whisperBlock = meta.whisper ? `
-                            <div class="story-whisper-container" style="margin: 15px 0;">
-                                <div class="story-divider" style="display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0.6;">
-                                    <span style="height: 1px; width: 40px; background: linear-gradient(90deg, transparent, var(--accent-sage));"></span>
-                                    <span style="color: var(--accent-sage); font-size: 12px;">✦</span>
-                                    <span style="height: 1px; width: 40px; background: linear-gradient(-90deg, transparent, var(--accent-sage));"></span>
-                                </div>
-                                <div class="story-whisper" style="font-style: italic; font-size: 14px; color: rgba(255,255,255,0.7); margin-top: 10px; font-weight: 300;">
-                                    ${meta.whisper}
-                                </div>
+                            <div class="editorial-whisper-box">
+                                <p class="editorial-whisper-text">«${meta.whisper.replace(/<br>/g, ' ')}»</p>
                             </div>
                         ` : "";
 
-                       slideDiv.innerHTML = `
-                        <div class="glass-card">
-                            <div class="card-ambient-glow"></div>
-
-                            <div class="glass-card-content">
-                                ${chapterBlock}
-
-                                <h2 class="typewriter-target" data-text="${cleanTitle}"
-                                    style="text-align:center; margin:0 0 15px 0; font-size:24px; font-weight:700; background: linear-gradient(135deg, #FFFFFF 40%, var(--accent-sage) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height:1.5; position:relative; z-index:2; text-shadow: 0 4px 20px rgba(0,0,0,0.2);">
-                                    ${cleanTitle}
-                                </h2>
-
-                                <div class="story-title-rule" aria-hidden="true"></div>
+                        slideDiv.innerHTML = `
+                            <div class="editorial-folio">
+                                <div class="editorial-kicker">${meta.chapter || `فصل ${slide.chapterIndex || index}`}</div>
+                                <h2 class="editorial-title">${cleanTitle}</h2>
+                                <div class="editorial-rule" aria-hidden="true"></div>
 
                                 ${whisperBlock}
 
-                                <div class="story-content-wrapper paragraph-target" style="line-height: 1.8; font-size: 15px; color: rgba(255,255,255,0.85); font-weight: 300;">
+                                <div class="editorial-body">
                                     ${formattedContent}
                                 </div>
                             </div>
-                        </div>
                         `;
                     }
                     slidesWrapper.appendChild(slideDiv);
@@ -5972,18 +6489,6 @@
 
                 container.style.display = 'flex';
                 updateStoryUI();
-            }
-
-            function setAtmosphere(hex, rgb) {
-                const root = document.documentElement;
-                root.style.setProperty('--accent-sage', hex);
-            }
-
-            function applyMoodTheme(){
-                setAtmosphere(
-                    '#9DB39B',
-                    '157,179,155'
-                );
             }
 
             function updateStoryUI() {
@@ -5996,18 +6501,21 @@
                         analysisHeader.style.display = currentSlide.isClimax ? 'none' : 'flex';
                     }
                     if (analysisPhaseLabel) {
-                        const totalChapters = parsedSlides.filter(s => !s.isClimax).length;
-                        if (currentSlide.isClimax) {
+                        if (currentSlide.isSummary) {
+                            analysisPhaseLabel.textContent = "چکیده • منشور ادراک";
+                        } else if (currentSlide.isChart) {
+                            analysisPhaseLabel.textContent = "کارکردها • هندسه شناختی";
+                        } else if (currentSlide.isClimax) {
                             analysisPhaseLabel.textContent = "";
                         } else {
-                            const curNum = String(currentSlideIndex + 1).padStart(2, '۰');
-                            const totNum = String(totalChapters).padStart(2, '۰');
-                            analysisPhaseLabel.textContent = `فصل ${curNum} از ${totNum}`;
+                            const totalNarratives = parsedSlides.filter(s => !s.isSummary && !s.isChart && !s.isClimax).length;
+                            const curNarrativeNum = parsedSlides.slice(0, currentSlideIndex + 1).filter(s => !s.isSummary && !s.isChart && !s.isClimax).length;
+                            analysisPhaseLabel.textContent = `فصل ${curNarrativeNum} از ${totalNarratives} • ${currentSlide.title}`;
                         }
                     }
                 }
 
-                // Update Stories-style Segmented Progress Bar
+                // Update Segmented Progress Bar
                 const progressContainer = document.getElementById('analysis-segmented-progress');
                 if (progressContainer) {
                     if (progressContainer.children.length !== parsedSlides.length) {
@@ -6042,16 +6550,13 @@
                         slide.className = 'slide active';
                         slide.scrollTop = 0;
 
-                        applyMoodTheme(parsedSlides[currentSlideIndex].title, parsedSlides[currentSlideIndex].content);
-
                         const slideData = parsedSlides[currentSlideIndex];
 
-                        // Cinematic Background Polish
-                        const bgImg = document.querySelector('.story-background-image');
+                        const bgImg = document.querySelector('#result-container .story-background-image');
                         if (bgImg) {
                             if (slideData.isClimax) {
                                 bgImg.style.backgroundImage = 'url("comparison_analysis.webp")';
-                                bgImg.style.opacity = '0.7';
+                                bgImg.style.opacity = '0.6';
                             } else {
                                 bgImg.style.backgroundImage = 'url("analysis_image.webp")';
                                 bgImg.style.opacity = '0.9';
@@ -6061,26 +6566,7 @@
                         if (slideData.isChart) {
                             setTimeout(() => {
                                 drawSakinorvaChart('sakinorva-canvas', slideData.chartData);
-                            }, 200);
-                        } else if (slideData.isClimax) {
-                            // Climax slide: rich static composition
-                        } else {
-                            const titleEl = slide.querySelector('.typewriter-target');
-                            const pEl = slide.querySelector('.paragraph-target');
-
-                            if (titleEl) {
-                                const targetText = titleEl.getAttribute('data-text') || titleEl.textContent || '';
-                                titleEl.textContent = targetText;
-                                titleEl.classList.remove('fade-title-reveal');
-                                void titleEl.offsetWidth; // force reflow
-                                titleEl.classList.add('fade-title-reveal');
-                            }
-
-                            if (pEl) {
-                                pEl.classList.remove('blur-reveal');
-                                void pEl.offsetWidth; // force reflow
-                                pEl.classList.add('blur-reveal');
-                            }
+                            }, 180);
                         }
                     } else {
                         slide.className = 'slide';
@@ -6098,27 +6584,36 @@
                 const btnPrev = document.getElementById('btn-prev');
                 const btnNext = document.getElementById('btn-next');
                 const nextText = document.getElementById('next-btn-text');
-                const navWrapper = document.querySelector('.smart-nav-wrapper');
+                const navWrapper = document.querySelector('#result-container .smart-nav-wrapper');
 
-                // Prev button visibility
                 if (btnPrev) {
                     btnPrev.style.display = currentSlideIndex > 0 ? 'flex' : 'none';
                 }
 
-                // Continue button and Penultimate / Climax state management
                 if (currentSlideIndex === parsedSlides.length - 1) {
-                    // Final climax slide: hide floating bottom nav so only the inside-card CTA is focused
+                    // Final climax slide: hide bottom nav so inside-card CTA is focused
                     if (navWrapper) navWrapper.style.display = 'none';
                 } else if (currentSlideIndex === parsedSlides.length - 2) {
                     // Penultimate slide: teaser invitation to climax
                     if (navWrapper) navWrapper.style.display = 'flex';
                     if (btnNext) btnNext.classList.add('nav-btn-climax-teaser');
-                    if (nextText) nextText.innerText = "گام بعدی: جهان درون شما";
+                    if (nextText) nextText.innerText = "گام بعد: ورود به جهان درون";
                 } else {
-                    // Standard slides
                     if (navWrapper) navWrapper.style.display = 'flex';
                     if (btnNext) btnNext.classList.remove('nav-btn-climax-teaser');
-                    if (nextText) nextText.innerText = "ادامه";
+
+                    const nextSlideData = parsedSlides[currentSlideIndex + 1];
+                    if (nextSlideData) {
+                        if (nextSlideData.isChart) {
+                            if (nextText) nextText.innerText = "فصل بعد: هندسه شناختی";
+                        } else if (nextSlideData.title) {
+                            if (nextText) nextText.innerText = `فصل بعد: ${nextSlideData.title}`;
+                        } else {
+                            if (nextText) nextText.innerText = "ادامه";
+                        }
+                    } else {
+                        if (nextText) nextText.innerText = "ادامه";
+                    }
                 }
             }
 
