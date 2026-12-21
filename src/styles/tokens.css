@@ -1,0 +1,22 @@
+:root {
+  --bg: #111317;
+  --surface: #181b21;
+  --surface-2: #20242c;
+  --ink: #efece3;
+  --ink-lead: #f7f4ec;
+  --ink-2: #b3aea2;
+  --ink-3: #706d64;
+  --sage: #8da88b;
+  --sage-ink: #0f140f;
+  --amber: #d8af7b;
+  --amber-prose: #e7d2b4;
+  --danger: #d8837b;
+  --hairline: rgba(239, 236, 227, 0.1);
+  --hairline-strong: rgba(239, 236, 227, 0.2);
+  --font-ui: 'Vazirmatn', -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, sans-serif;
+  --font-display: 'Estedad', 'Vazirmatn', -apple-system, sans-serif;
+  --measure: 56ch;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('bootstraps Insight shell without runtime errors', async ({ page }) => {
+test('bootstraps Insight HomeView without runtime errors', async ({ page }) => {
   await page.route('https://telegram.org/**', async (route) => {
     await route.fulfill({
       status: 200,
@@ -17,5 +17,7 @@ test('bootstraps Insight shell without runtime errors', async ({ page }) => {
   await page.goto('./');
   const root = page.locator('#app');
   await expect(root).toHaveAttribute('data-bootstrapped', 'true');
+  await expect(page.locator('.home-title')).toHaveText('اینسایت');
+  await expect(page.locator('#btn-go-quiz')).toBeVisible();
   expect(pageErrors).toEqual([]);
 });

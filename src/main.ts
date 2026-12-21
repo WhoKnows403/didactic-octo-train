@@ -1,16 +1,16 @@
 import './styles/fonts.css';
-import { loadRuntimeConfig } from './app/config';
+import './styles/tokens.css';
+import './styles/base.css';
+import { App } from './app/App';
 
-async function bootstrap(): Promise<void> {
+function bootstrap(): void {
   const root = document.getElementById('app');
   if (!root) {
     return;
   }
 
-  const config = await loadRuntimeConfig();
-  root.setAttribute('data-api-base', config.apiBaseUrl);
-  root.setAttribute('data-bootstrapped', 'true');
-  root.textContent = 'Insight v2.0';
+  const app = new App(root);
+  void app.init();
 }
 
-void bootstrap();
+bootstrap();

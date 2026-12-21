@@ -7,9 +7,9 @@ Rebuild the Insight Telegram Mini App from a 6,956-line single-file legacy monol
 
 | Sprint | Scope | Status |
 | :--- | :--- | :--- |
-| **Sprint 0** | Toolchain (`Vite`, `TS`, `Vitest`, `Playwright`, `ESLint`, `Stylelint`), local variable fonts, image optimization, runtime `config.json`, baseline docs | Done (`feat/modern-architecture`) |
-| **Sprint 1** | Design System tokens & base CSS, Types, Sanitizers, Storage/Telegram services, Typed API Client, Router/Store, `HomeView` | In Progress |
-| **Sprint 2** | Assessment Flow (`little.webp` composition, `questions.json` loader, CloudStorage sync, `preload="none"` audio, submission & error states) | Pending |
+| **Sprint 0** | Toolchain (`Vite`, `TS`, `Vitest`, `Playwright`, `ESLint`, `Stylelint`), local variable fonts, image optimization, runtime `config.json`, baseline docs | Done (`b6cf520`) |
+| **Sprint 1** | Design System tokens & base CSS, Types, Sanitizers, Storage/Telegram services, Typed API Client, Router/Store, `HomeView` | Done (`feat/modern-architecture`) |
+| **Sprint 2** | Assessment Flow (`little.webp` composition, `questions.json` loader, CloudStorage sync, `preload="none"` audio, submission & error states) | In Progress |
 | **Sprint 3** | Basic Result (`parseBasicReport` dual parser, `RadarChart` High-DPI Canvas, `user_mental_analysis_v1` offline cache, Telegram order CTA) | Pending |
 | **Sprint 4** | Inner World (12-role editorial reader, TOC `BottomSheet`, `fantastic.webp`, micro-experiment persistence) & Comparison (60fps dual-wave canvas, footer parser) | Pending |
 | **Sprint 5** | Full E2E suite (`320px`–`430px`), CI GitHub Pages deploy workflow, bundle budget audit, unused-asset/read-only verification, final docs | Pending |
