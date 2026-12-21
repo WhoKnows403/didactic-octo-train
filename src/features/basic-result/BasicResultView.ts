@@ -1,3 +1,4 @@
+import '../../styles/reader.css';
 import './basic-result.css';
 import { fetchBasicResult } from '../../api/assessment.api';
 import { ApiError } from '../../api/client';

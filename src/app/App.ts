@@ -1,36 +1,9 @@
-import { Component } from '../components/Component';
-import { StateOverlay } from '../components/StateOverlay';
+import type { Component } from '../components/Component';
 import { telegramService } from '../services/telegram';
 import { appStore } from '../state/store';
 import type { RouteState } from '../types/domain.types';
 import { loadRuntimeConfig } from './config';
 import { router } from './router';
-
-class PendingRouteView extends Component {
-  private readonly message: string;
-  private readonly overlay: StateOverlay;
-
-  constructor(message: string) {
-    super('section', 'view');
-    this.message = message;
-    this.overlay = new StateOverlay();
-    this.registerChild(this.overlay);
-  }
-
-  protected render(): void {
-    this.overlay.mount(this.element);
-    this.overlay.showMessage({
-      title: 'در حال آماده‌سازی بخش',
-      description: this.message,
-      primaryAction: {
-        label: 'بازگشت به خانه',
-        onClick: () => {
-          router.navigate({ flow: 'home', comparisonRequestId: null });
-        },
-      },
-    });
-  }
-}
 
 export class App {
   private readonly frameEl: HTMLElement;
@@ -96,12 +69,12 @@ export class App {
     } else if (route.flow === 'result') {
       const { BasicResultView } = await import('../features/basic-result/BasicResultView');
       nextView = new BasicResultView();
+    } else if (route.flow === 'inner_world') {
+      const { InnerWorldView } = await import('../features/inner-world/InnerWorldView');
+      nextView = new InnerWorldView();
     } else {
-      const labels: Record<Exclude<RouteState['flow'], 'home' | 'quiz' | 'result'>, string> = {
-        inner_world: 'صفحه جهان درون شما در حال انتقال به ساختار جدید است.',
-        comparison: 'صفحه مقایسه دو ذهن در حال انتقال به ساختار جدید است.',
-      };
-      nextView = new PendingRouteView(labels[route.flow]);
+      const { ComparisonView } = await import('../features/comparison/ComparisonView');
+      nextView = new ComparisonView(route.comparisonRequestId);
     }
 
     if (token !== this.renderToken) {
