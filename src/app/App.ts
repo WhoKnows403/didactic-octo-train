@@ -93,9 +93,11 @@ export class App {
     } else if (route.flow === 'quiz') {
       const { AssessmentView } = await import('../features/assessment/AssessmentView');
       nextView = new AssessmentView();
+    } else if (route.flow === 'result') {
+      const { BasicResultView } = await import('../features/basic-result/BasicResultView');
+      nextView = new BasicResultView();
     } else {
-      const labels: Record<Exclude<RouteState['flow'], 'home' | 'quiz'>, string> = {
-        result: 'صفحه تحلیل پایه و نقشه ذهن در حال انتقال به ساختار جدید است.',
+      const labels: Record<Exclude<RouteState['flow'], 'home' | 'quiz' | 'result'>, string> = {
         inner_world: 'صفحه جهان درون شما در حال انتقال به ساختار جدید است.',
         comparison: 'صفحه مقایسه دو ذهن در حال انتقال به ساختار جدید است.',
       };
