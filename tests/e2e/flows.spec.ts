@@ -103,12 +103,18 @@ test.describe('Insight Mini App End-to-End Flows', () => {
     await page.locator('[data-result-tab="story"]').click();
     await page.locator('.clean-pager-btn').nth(1).click();
     await expect(page.locator('#btn-order-inner-world')).toBeVisible();
-    await page.locator('#btn-order-inner-world').click();
 
-    const alertCount = await page.evaluate(
-      () => (window as unknown as { __tgAlerts: string[] }).__tgAlerts.length,
-    );
-    expect(alertCount).toBe(1);
+    const orderResponsePromise = page.waitForResponse('**/orders/create-telegram-order');
+    await page.locator('#btn-order-inner-world').click();
+    await orderResponsePromise;
+
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => (window as unknown as { __tgAlerts?: string[] }).__tgAlerts?.length ?? 0,
+        ),
+      )
+      .toBe(1);
   });
 
   test('Inner World supports optional chapters, TOC BottomSheet, and persisted micro-experiment toggle', async ({
