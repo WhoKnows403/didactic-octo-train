@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Insight — پیش‌نمایش پالایش‌شده</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@600;700;800&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+    <div class="viewport-shell">
+        <div class="app-frame" id="app-frame">
+
+            <!-- =====================================================
+                 VIEW 1: HOME — Unified Atmospheric World
+                 ===================================================== -->
+            <section class="view view--home is-active" id="view-intro" aria-label="خانه">
+                <div class="home-artwork" aria-hidden="true">
+                    <img src="../analysis_image.webp" alt="" class="home-artwork-img" />
+                    <div class="home-artwork-scrim"></div>
+                </div>
+
+                <div class="home-content">
+                    <div class="home-identity">
+                        <h1 class="home-title">اینسایت</h1>
+                        <p class="home-desc">
+                            سفری کوتاه برای دیدن الگوهای تصمیم‌گیری و درکِ شیوهٔ کار ذهن.
+                        </p>
+                    </div>
+
+                    <div class="home-controls">
+                        <button type="button" class="primary-btn" id="btn-go-quiz">
+                            <span>شروع آزمون</span>
+                            <span class="primary-btn-meta">۹۶ پرسش</span>
+                        </button>
+
+                        <nav class="home-links" aria-label="بخش‌های تحلیل">
+                            <button type="button" class="home-link-row" id="btn-go-result">
+                                <span>تحلیل پایه و نقشه ذهن</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M15 18l-6-6 6-6" />
+                                </svg>
+                            </button>
+                            <button type="button" class="home-link-row" id="btn-go-inner">
+                                <span>جهان درون شما</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M15 18l-6-6 6-6" />
+                                </svg>
+                            </button>
+                            <button type="button" class="home-link-row" id="btn-go-comparison">
+                                <span>مقایسه دو ذهن</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M15 18l-6-6 6-6" />
+                                </svg>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 VIEW 2: QUIZ — Preserved little.webp
+                 ===================================================== -->
+            <section class="view view--quiz" id="view-quiz" aria-label="آزمون شخصیت" hidden>
+                <div class="quiz-artwork" aria-hidden="true">
+                    <img src="../little.webp" alt="" class="quiz-artwork-img" />
+                    <div class="quiz-artwork-scrim"></div>
+                </div>
+
+                <header class="quiz-topbar">
+                    <button type="button" class="circle-icon-btn" id="btn-quiz-exit" aria-label="بازگشت">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </button>
+
+                    <div class="quiz-progress-meta">
+                        <div class="quiz-progress-labels">
+                            <span class="quiz-counter" id="quiz-counter">۱ از ۹۶</span>
+                            <span class="quiz-autosave">ذخیره خودکار</span>
+                        </div>
+                        <div class="hairline-track" role="progressbar" aria-valuemin="1" aria-valuemax="96" aria-valuenow="1" id="quiz-progressbar">
+                            <div class="hairline-fill" id="quiz-progress-fill" style="width: 12%"></div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="circle-icon-btn" id="btn-audio-toggle" aria-label="صدا" aria-pressed="false">
+                        <svg id="audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                        </svg>
+                        <svg id="audio-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                            <line x1="22" y1="9" x2="16" y2="15" />
+                            <line x1="16" y1="9" x2="22" y2="15" />
+                        </svg>
+                    </button>
+                </header>
+
+                <div class="quiz-horizon-window" aria-hidden="true"></div>
+
+                <main class="quiz-stage">
+                    <div class="quiz-question-box" id="quiz-question-box">
+                        <h2 class="quiz-question-text" id="quiz-question-text">
+                            برای شما، رسیدن به حقیقت خیلی مهم‌تر از برنده شدن در یک بحث است.
+                        </h2>
+                    </div>
+
+                    <div class="likert-block" id="likert-block">
+                        <div class="likert-scale" role="radiogroup" aria-label="میزان موافقت">
+                            <div class="likert-rail" aria-hidden="true">
+                                <div class="likert-rail-active" id="likert-rail-active"></div>
+                            </div>
+                            <button type="button" class="likert-option" data-score="1" role="radio" aria-checked="false" aria-label="کاملاً مخالف (۱)">
+                                <span class="likert-node likert-node--lg">۱</span>
+                            </button>
+                            <button type="button" class="likert-option" data-score="2" role="radio" aria-checked="false" aria-label="مخالف (۲)">
+                                <span class="likert-node likert-node--md">۲</span>
+                            </button>
+                            <button type="button" class="likert-option" data-score="3" role="radio" aria-checked="false" aria-label="خنثی (۳)">
+                                <span class="likert-node likert-node--sm">۳</span>
+                            </button>
+                            <button type="button" class="likert-option" data-score="4" role="radio" aria-checked="false" aria-label="موافق (۴)">
+                                <span class="likert-node likert-node--md">۴</span>
+                            </button>
+                            <button type="button" class="likert-option" data-score="5" role="radio" aria-checked="false" aria-label="کاملاً موافق (۵)">
+                                <span class="likert-node likert-node--lg">۵</span>
+                            </button>
+                        </div>
+                        <div class="likert-anchors">
+                            <span>کاملاً مخالف</span>
+                            <span>خنثی</span>
+                            <span>کاملاً موافق</span>
+                        </div>
+                    </div>
+
+                    <div class="quiz-complete-box" id="quiz-complete-box" hidden>
+                        <h2>پاسخ‌های نمونه ثبت شد</h2>
+                        <p>در نسخه نهایی پس از ۹۶ پرسش، نتیجه از طریق ربات آماده می‌شود.</p>
+                        <button type="button" class="primary-btn primary-btn--center" id="btn-see-sample-result">
+                            مشاهده نمونه تحلیل
+                        </button>
+                        <button type="button" class="ghost-btn" id="btn-restart-quiz">پاسخ‌گویی مجدد</button>
+                    </div>
+
+                    <footer class="quiz-footer">
+                        <button type="button" class="text-action-btn" id="btn-quiz-prev" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                            <span>قبلی</span>
+                        </button>
+                        <span class="quiz-step-note" id="quiz-step-note">۱ / ۵ (نمونه)</span>
+                    </footer>
+                </main>
+            </section>
+
+            <!-- =====================================================
+                 VIEW 3: BASIC ANALYSIS — Atmospheric Horizon + Modern Editorial
+                 ===================================================== -->
+            <section class="view view--reader" id="view-result" aria-label="تحلیل پایه" hidden>
+                <div class="reader-horizon" id="result-horizon" aria-hidden="true">
+                    <img src="../analysis_image.webp" alt="" class="reader-horizon-img" id="result-horizon-img" />
+                    <div class="reader-horizon-scrim"></div>
+                </div>
+
+                <header class="clean-header clean-header--floating">
+                    <button type="button" class="back-link" id="btn-result-home" aria-label="بازگشت">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                        <span>خانه</span>
+                    </button>
+
+                    <div class="underline-tabs" role="tablist" aria-label="نمای تحلیل">
+                        <button type="button" class="underline-tab is-active" data-result-tab="story" role="tab" aria-selected="true">روایت</button>
+                        <button type="button" class="underline-tab" data-result-tab="map" role="tab" aria-selected="false">نقشه ذهن</button>
+                    </div>
+                </header>
+
+                <!-- TAB A: Narrative Prose (Supports RTL Swipe + Edge Scroll Fade) -->
+                <main class="reader-scroll reader-scroll--masked" id="result-story-pane" tabindex="0">
+                    <article class="prose-page" data-slide="0">
+                        <h2 class="display-title">نقطه شروع</h2>
+                        <p class="prose-lead">
+                            شاید برایت آشنا باشد که در یک گفت‌وگوی معمولی، وقتی بقیه هنوز در حال جمع‌کردن تکه‌های پراکنده بحث هستند، ذهن تو بی‌صدا می‌رود سراغ اینکه کل ماجرا قرار است به کجا برسد.
+                        </p>
+                        <p class="prose-p">
+                            اما درست همین‌جا یک کشمکش ظریف شکل می‌گیرد: بین میل به داشتن تصویر یکپارچه، و نیاز به اینکه مطمئن شوی منطق پشت این تصویر لنگ نمی‌زند. به همین دلیل گاهی مکث بیرونی تو مثل تردید دیده می‌شود، در حالی که در ذهن مشغول مرتب‌کردن چند سناریوی هم‌زمان هستی.
+                        </p>
+                        <blockquote class="editorial-pause">
+                            «توقف تو در تصمیم‌های مهم از دودلی نیست؛ ذهنت تا مطمئن نشود اجزای ماجرا با هم می‌خوانند، اجازه عبور نمی‌دهد.»
+                        </blockquote>
+                    </article>
+
+                    <article class="prose-page" data-slide="1" hidden>
+                        <h2 class="display-title">جایی که این ترکیب خودش را نشان می‌دهد</h2>
+                        <p class="prose-lead">
+                            فرض کن در یک هماهنگی روزمره یا جلسه کاری، همه روی یک راه‌حل سریع توافق کرده‌اند تا کار زودتر تمام شود.
+                        </p>
+                        <p class="prose-p">
+                            تو معمولاً همان لحظه متوجه یک ایراد کوچک در پیش‌فرض آن راه‌حل می‌شوی؛ چیزی که الان به چشم نمی‌آید اما دو هفته بعد کل مسیر را متوقف می‌کند. اینجاست که به جای پذیرفتن وصلهٔ موقت، چند دقیقه وقت می‌گذاری و منطق پایه را از نو می‌چینی؛ برای خودت این کار جلوی دوباره کاری را می‌گیرد، ولی از بیرون گاهی سخت‌گیری به نظر می‌رسد.
+                        </p>
+                    </article>
+
+                    <article class="prose-page" data-slide="2" hidden>
+                        <h2 class="display-title">تصویر بزرگ‌تر</h2>
+                        <p class="prose-lead">
+                            آنچه خواندی تنها لایهٔ اول از الگوی پردازش ذهنی تو بود — تصویری از اینکه چطور نگاه می‌کنی و کجا مکث می‌کنی.
+                        </p>
+                        <p class="prose-p">
+                            در بخش «جهان درون شما»، همین الگو را در موقعیت‌های فشار کاری، محیط‌های سازگار و آزمایش‌های کوچک روزمره باز می‌کنیم تا ببینی چطور می‌توانی بدون جنگیدن با طبیعت ذهنت، با آن هماهنگ‌تر حرکت کنی.
+                        </p>
+                        <div class="prose-actions">
+                            <button type="button" class="primary-btn primary-btn--center" id="btn-open-inner-from-result">
+                                ورود به جهان درون شما
+                            </button>
+                            <button type="button" class="ghost-btn" id="btn-jump-to-map">مشاهده نقشه کارکردها</button>
+                        </div>
+                    </article>
+                </main>
+
+                <!-- TAB B: Interactive Radar -->
+                <main class="reader-scroll reader-scroll--compact" id="result-map-pane" hidden>
+                    <div class="map-top-row">
+                        <p class="map-caption">برای دیدن توضیح هر مسیر، روی نقطهٔ آن ضربه بزنید.</p>
+                        <button type="button" class="subtle-link-btn" id="btn-toggle-codes">نمایش کدها</button>
+                    </div>
+
+                    <div class="radar-canvas-box">
+                        <canvas id="preview-radar-canvas" aria-label="نمودار تعاملی کارکردهای شناختی"></canvas>
+                    </div>
+
+                    <div class="node-readout" aria-live="polite">
+                        <div class="readout-head">
+                            <h3 class="readout-title" id="inspector-name">الگویابی</h3>
+                            <span class="readout-stat" id="inspector-score">رتبه ۱ از ۸ · ۳۸.۴</span>
+                        </div>
+                        <div class="readout-line">
+                            <div class="readout-line-fill" id="inspector-meter-fill" style="width: 82%"></div>
+                        </div>
+                        <p class="readout-desc" id="inspector-desc">
+                            مسیر اصلی ذهن تو؛ اطلاعات پراکنده را به یک تصویر یکپارچه تبدیل می‌کند و پیش از حرکت، پیامدهای بعدی را می‌سنجد.
+                        </p>
+                    </div>
+                </main>
+
+                <footer class="clean-pager" id="result-pager">
+                    <button type="button" class="pager-link" id="btn-result-prev" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                        <span>قبلی</span>
+                    </button>
+                    <span class="pager-num" id="result-page-indicator">۱ از ۳</span>
+                    <button type="button" class="pager-link pager-link--accent" id="btn-result-next">
+                        <span id="result-next-label">بعدی</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                </footer>
+            </section>
+
+            <!-- =====================================================
+                 VIEW 4: INNER WORLD — Valley Horizon + Modern Editorial
+                 ===================================================== -->
+            <section class="view view--reader" id="view-inner" aria-label="جهان درون شما" hidden>
+                <div class="reader-horizon" aria-hidden="true">
+                    <img src="../inner_world.webp" alt="" class="reader-horizon-img reader-horizon-img--valley" />
+                    <div class="reader-horizon-scrim"></div>
+                </div>
+
+                <header class="clean-header clean-header--floating">
+                    <button type="button" class="back-link" id="btn-inner-home" aria-label="بازگشت">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                        <span>خانه</span>
+                    </button>
+
+                    <button type="button" class="toc-trigger" id="btn-open-toc" aria-expanded="false">
+                        <span id="inner-toc-label">فصل ۱ از ۴</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </button>
+                </header>
+
+                <main class="reader-scroll reader-scroll--masked" id="inner-scroll">
+                    <article class="prose-page" id="inner-chapter-body"></article>
+                </main>
+
+                <footer class="clean-pager">
+                    <button type="button" class="pager-link" id="btn-inner-prev">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                        <span>قبلی</span>
+                    </button>
+                    <span class="pager-num" id="inner-page-indicator">۱ از ۴</span>
+                    <button type="button" class="pager-link pager-link--accent" id="btn-inner-next">
+                        <span>بعدی</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                </footer>
+
+                <div class="toc-backdrop" id="toc-backdrop" hidden></div>
+                <div class="toc-sheet" id="toc-sheet" hidden role="dialog" aria-label="فهرست فصل‌ها">
+                    <div class="toc-handle" aria-hidden="true"></div>
+                    <div class="toc-head">
+                        <span>فهرست جهان درون</span>
+                        <button type="button" class="subtle-link-btn" id="btn-close-toc">بستن</button>
+                    </div>
+                    <div class="toc-list" id="toc-list"></div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 VIEW 5: COMPARISON — comparison_analysis.webp + Live Waves
+                 ===================================================== -->
+            <section class="view view--reader" id="view-comparison" aria-label="مقایسه دو ذهن" hidden>
+                <div class="reader-horizon reader-horizon--comparison" aria-hidden="true">
+                    <img src="../comparison_analysis.webp" alt="" class="reader-horizon-img reader-horizon-img--cmp" />
+                    <div class="reader-horizon-scrim reader-horizon-scrim--cmp"></div>
+                </div>
+
+                <header class="clean-header clean-header--floating">
+                    <button type="button" class="back-link" id="btn-comparison-home" aria-label="بازگشت">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                        <span>خانه</span>
+                    </button>
+                    <span class="header-names">
+                        <span class="name-a">سارا</span>
+                        <span class="name-sep">×</span>
+                        <span class="name-b">امیر</span>
+                    </span>
+                </header>
+
+                <main class="reader-scroll reader-scroll--cmp">
+                    <div class="borderless-wave-stage">
+                        <canvas id="comparison-wave-canvas" aria-hidden="true"></canvas>
+                    </div>
+
+                    <div class="underline-tabs underline-tabs--full" role="tablist" aria-label="زاویه تعامل">
+                        <button type="button" class="underline-tab is-active" data-lens="synergy" role="tab" aria-selected="true">هم‌افزایی</button>
+                        <button type="button" class="underline-tab" data-lens="rhythm" role="tab" aria-selected="false">تفاوت ریتم</button>
+                        <button type="button" class="underline-tab" data-lens="friction" role="tab" aria-selected="false">سوءتفاهم</button>
+                    </div>
+
+                    <article class="prose-page" id="comparison-lens-article"></article>
+                </main>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Isolated Preview Switcher -->
+    <aside class="preview-dock" aria-label="ناوبری پیش‌نمایش">
+        <button type="button" class="dock-tab is-active" data-target="intro">خانه</button>
+        <button type="button" class="dock-tab" data-target="quiz">آزمون (little.webp)</button>
+        <button type="button" class="dock-tab" data-target="result">تحلیل و نقشه</button>
+        <button type="button" class="dock-tab" data-target="inner">جهان درون</button>
+        <button type="button" class="dock-tab" data-target="comparison">مقایسه</button>
+    </aside>
+
+    <script defer src="./app.js"></script>
+</body>
+</html>

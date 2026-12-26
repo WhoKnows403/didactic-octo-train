@@ -348,14 +348,15 @@ export class BasicResultView extends Component {
       ctaNote.textContent =
         'برای دریافت تحلیل عمیق ۱۲بخشی «جهان درون شما»، فاکتور پرداخت به گفت‌وگوی ربات ارسال می‌شود.';
 
-      this.orderBtn = document.createElement('button');
-      this.orderBtn.type = 'button';
-      this.orderBtn.className = 'primary-btn primary-btn--center';
-      this.orderBtn.id = 'btn-order-inner-world';
-      this.orderBtn.textContent = 'دریافت تحلیل کامل جهان درون';
-      this.on(this.orderBtn, 'click', () => {
+      const orderBtn = document.createElement('button');
+      orderBtn.type = 'button';
+      orderBtn.className = 'primary-btn primary-btn--center';
+      orderBtn.id = 'btn-order-inner-world';
+      orderBtn.textContent = 'دریافت تحلیل کامل جهان درون';
+      orderBtn.addEventListener('click', () => {
         void this.handleCreateOrder();
       });
+      this.orderBtn = orderBtn;
 
       ctaBox.append(ctaNote, this.orderBtn);
       this.storyPaneEl.appendChild(ctaBox);
